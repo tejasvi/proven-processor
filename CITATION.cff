@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this folder, please cite the paper."
+title: "proven-processor"
+type: software
+authors:
+  - family-names: Tomar
+    given-names: Tejasvi Singh
+    orcid: "https://orcid.org/0000-0003-4668-3639"
+license: Apache-2.0
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25851640"
+    description: "The data record: the proof and everything behind the tests"
+preferred-citation:
+  type: article
+  title: "The computer inside a language model, proven correct"
+  authors:
+    - family-names: Tomar
+      given-names: Tejasvi Singh
+      orcid: "https://orcid.org/0000-0003-4668-3639"
+  doi: "10.5281/zenodo.25851644"
+  url: "https://doi.org/10.5281/zenodo.25851644"
+  year: 2027

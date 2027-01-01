@@ -1,0 +1,440 @@
+The definitions of this project that the statements of the closing theorems rest on, group by group, as tools/Under.lean printed them from the compiled files (in the built tree: lake env lean tools/Under.lean).
+It goes from each statement through types and definitions down to the official RISC-V model, Mathlib and Lean's library, which are not counted; proofs are not followed.  Lines: with the comment above each definition.
+The data: the lines of the stored numbers in src/Chip/Data.
+
+-------- a single run, computed by a library: library_runs_riscv, library_ends_riscv, library_serves_riscv
+Chip.Arith: 2 definitions, 4 lines: Chip.Short, Chip.WellIn
+Chip.ArithModel: 3 definitions, 7 lines: Chip.near, Chip.step8, Chip.round8
+Chip.Call: 1 definitions, 4 lines: Chip.served
+Chip.Circuit: 2 definitions, 16 lines: Chip.T0, Chip.ff
+Chip.Decode: 3 definitions, 16 lines: Chip.pairs, Chip.unitsOf, Chip.unpack
+Chip.DivAll: 2 definitions, 4 lines: Chip.digAt, Chip.absV
+Chip.DivDigit: 2 definitions, 4 lines: Chip.len16, Chip.startK
+Chip.Exit: 1 definitions, 2 lines: Chip.codeBit
+Chip.FloatAtt: 2 definitions, 6 lines: Chip.Live, Chip.Kept
+Chip.FloatBits: 1 definitions, 2 lines: Chip.SameSt
+Chip.FloatChk: 1 definitions, 2 lines: Chip.cntHead
+Chip.FloatFF: 4 definitions, 10 lines: Chip.termsOf, Chip.downTerms, Chip.withText, Chip.mix
+Chip.FloatMain: 1 definitions, 5 lines: Chip.Before3
+Chip.FloatRun: 3 definitions, 10 lines: Chip.AtRow, Chip.outTerms, Chip.Cache
+Chip.FloatSay: 8 definitions, 50 lines: Chip.behindQ, Chip.prods, Chip.LayerQ, Chip.MutedQ, Chip.Way, Chip.OutQ, Chip.StoredQ, Chip.TailQ
+Chip.FloatTab: 2 definitions, 8 lines: Chip.TabRows, Chip.KeptC
+Chip.Follow: 3 definitions, 13 lines: Chip.OneStep, Chip.Records, Chip.refreshOf
+Chip.Form: 4 definitions, 8 lines: Chip.Form, Chip.dim, Chip.smul, Chip.B
+Chip.HeadData: 2 definitions, 11 lines: Chip.rowsOf, Chip.unpackRows
+Chip.Heads: 5 definitions, 20 lines: Chip.pieceF, Chip.regSrc, Chip.regCols, Chip.numbered, Chip.RRow
+Chip.HeadsFront: 1 definitions, 2 lines: Chip.CntRow
+Chip.Host: 9 definitions, 51 lines: Chip.pack, Chip.opNum, Chip.immNum, Chip.condNum, Chip.loadNum, Chip.storeNum, Chip.goodTarget, Chip.romWord, Chip.Own
+Chip.Ids: 62 definitions, 68 lines: Chip.catFrom, Chip.cat, Chip.isV, Chip.isF1, Chip.isF2, Chip.pV, Chip.pF0, Chip.pF1, Chip.pF2, Chip.linkId, Chip.uILLEGAL, Chip.uLUI, Chip.uAUIPC, Chip.uADDI, Chip.uSLTI, Chip.uSLTIU, Chip.uXORI, Chip.uORI, Chip.uANDI, Chip.uSLLI, Chip.uSRLI, Chip.uSRAI, Chip.uADD, Chip.uSUB, Chip.uSLL, Chip.uSLT, Chip.uSLTU, Chip.uXOR, Chip.uSRL, Chip.uSRA, Chip.uOR, Chip.uAND, Chip.uLB, Chip.uLH, Chip.uLW, Chip.uLBU, Chip.uLHU, Chip.uSB, Chip.uSH, Chip.uSW, Chip.uBEQ, Chip.uBNE, Chip.uBLT, Chip.uBGE, Chip.uBLTU, Chip.uBGEU, Chip.uJAL, Chip.uJALR, Chip.uECALL, Chip.uEBREAK, Chip.uFENCE, Chip.uMUL, Chip.uMULH, Chip.uMULHSU, Chip.uMULHU, Chip.uDIV, Chip.uDIVU, Chip.uREM, Chip.uREMU, Chip.uSH1ADD, Chip.uSH2ADD, Chip.uSH3ADD
+Chip.Lib32: 10 definitions, 71 lines: Chip.Bits24, Chip.Op32, Chip.Ieee32, Chip.InRange, Chip.Lim, Chip.Finite32, Chip.Round16, Chip.Sum32, Chip.LibRow, Chip.Lib
+Chip.LibNorm: 9 definitions, 47 lines: Chip.OneOver, Chip.squares, Chip.FactorLines, Chip.LibFactor, Chip.EntryLines, Chip.LibNormG, Chip.LibNorm, Chip.InnerLines, Chip.LibNormIn
+Chip.LibRun: 15 definitions, 127 lines: Chip.LibLin, Chip.UnitLines, Chip.LibUnits, Chip.FFLines, Chip.LibFF, Chip.LibChan, Chip.ValueLines, Chip.LibHead, Chip.AttLines, Chip.LibAtt, Chip.LibAt, Chip.LibGoes, Chip.LibAllGo, Chip.LibScores, Chip.LibRuns
+Chip.LibSampler: 7 definitions, 31 lines: Chip.round32, Chip.Over32, Chip.Greatest, Chip.ArgLines, Chip.LibArg, Chip.LibShare, Chip.LibSampler
+Chip.LibStep: 4 definitions, 37 lines: Chip.products, Chip.LibUnit, Chip.StepLines, Chip.LibStep
+Chip.LibSum: 2 definitions, 4 lines: Chip.stepP, Chip.roundP
+Chip.Machine: 90 definitions, 208 lines: Chip.M.Tok, Chip.M.fV, Chip.M.fF0, Chip.M.fF1, Chip.M.fF2, Chip.M.fJ, Chip.M.fR, Chip.M.fFLT, Chip.M.fHEX, Chip.M.fQS, Chip.M.fQD, Chip.M.fNT, Chip.M.fST0, Chip.M.fST1, Chip.M.fSS0, Chip.M.fSS1, Chip.M.fHALT, Chip.M.fGO, Chip.M.Word, Chip.M.Env, Chip.M.State, Chip.M.State.get, Chip.M.State.set, Chip.M.State.pc, Chip.M.State.jump, Chip.M.State.next, Chip.M.byte, Chip.M.opOf, Chip.M.rdOf, Chip.M.rs1Of, Chip.M.rs2Of, Chip.M.spareOf, Chip.M.immOf, Chip.M.boffOf, Chip.M.jtgtOf, Chip.M.upperOf, Chip.M.badOf, Chip.M.valRec, Chip.M.faultRec, Chip.M.Step, Chip.M.oLUI, Chip.M.oAUIPC, Chip.M.oADDI, Chip.M.oSLTI, Chip.M.oSLTIU, Chip.M.oXORI, Chip.M.oORI, Chip.M.oANDI, Chip.M.oSLLI, Chip.M.oSRLI, Chip.M.oSRAI, Chip.M.oADD, Chip.M.oSUB, Chip.M.oSLL, Chip.M.oSLT, Chip.M.oSLTU, Chip.M.oXOR, Chip.M.oSRL, Chip.M.oSRA, Chip.M.oOR, Chip.M.oAND, Chip.M.oLB, Chip.M.oLH, Chip.M.oLW, Chip.M.oLBU, Chip.M.oLHU, Chip.M.oSB, Chip.M.oSH, Chip.M.oSW, Chip.M.oBEQ, Chip.M.oBNE, Chip.M.oBLT, Chip.M.oBGE, Chip.M.oBLTU, Chip.M.oBGEU, Chip.M.oJAL, Chip.M.oJALR, Chip.M.oFENCE, Chip.M.oECALL, Chip.M.alu, Chip.M.cond, Chip.M.loadSize, Chip.M.storeSize, Chip.M.readWord, Chip.M.lane, Chip.M.putLane, Chip.M.stop, Chip.M.call, Chip.M.finish, Chip.M.step
+Chip.MachineM: 18 definitions, 52 lines: Chip.M.oMUL, Chip.M.oMULH, Chip.M.oMULHSU, Chip.M.oMULHU, Chip.M.oDIV, Chip.M.oDIVU, Chip.M.oREM, Chip.M.oREMU, Chip.M.oSH1ADD, Chip.M.oSH2ADD, Chip.M.oSH3ADD, Chip.M.mulAlu, Chip.M.divAlu, Chip.M.firstDigit, Chip.M.quotDigit, Chip.M.digitRec, Chip.M.finishDiv, Chip.M.stepM
+Chip.Main: 2 definitions, 10 lines: Chip.idOf, Chip.Holding
+Chip.MulCols: 2 definitions, 3 lines: Chip.opsMUL, Chip.opsDIV
+Chip.Net: 5 definitions, 26 lines: Chip.hd, Chip.kind, Chip.writes, Chip.Silent, Chip.Early
+Chip.Next: 1 definitions, 2 lines: Chip.rowCol
+Chip.PosIn: 1 definitions, 4 lines: Chip.baseOps
+Chip.PosM: 1 definitions, 2 lines: Chip.mOps
+Chip.Raw: 7 definitions, 25 lines: Chip.ival, Chip.val16, Chip.Raw, Chip.Col, Chip.rdot, Chip.rawU, Chip.rawMlp
+Chip.Rows: 9 definitions, 60 lines: Chip.famBase, Chip.tokId, Chip.tokOf, Chip.bitP, Chip.signP, Chip.chipPat, Chip.echo, Chip.textPat, Chip.vrow
+Chip.Runs: 2 definitions, 7 lines: Chip.runOps, Chip.Said
+Chip.Same: 1 definitions, 2 lines: Chip.codeAddr
+Chip.SameFault: 2 definitions, 7 lines: Chip.causeOf, Chip.faultToks
+Chip.Sampler: 5 definitions, 21 lines: Chip.Sampler, Chip.Sampler.probs, Chip.Temp, Chip.Modest, Chip.CanTake
+Chip.Signs: 4 definitions, 8 lines: Chip.sgn, Chip.isNeg, Chip.inv, Chip.mag
+Chip.Step: 1 definitions, 7 lines: Chip.Tabs
+Chip.Table: 2 definitions, 4 lines: Chip.St, Chip.States
+Chip.Targets: 1 definitions, 2 lines: Chip.opsZBA
+Chip.Trace: 17 definitions, 58 lines: Chip.rowOf, Chip.bitRow, Chip.tableRow, Chip.twoWords, Chip.RCol, Chip.rc0, Chip.rc, Chip.rcN, Chip.colSum, Chip.RegRows, Chip.RamRow, Chip.ramIdx, Chip.quoRow, Chip.QuoRows, Chip.Clean, Chip.BitTable, Chip.Loaded
+Link.Basic: 6 definitions, 11 lines: Link.OState, Link.Res, Link.zeroReg, Link.val, Link.Full, Link.run
+Link.ExecLoad: 2 definitions, 3 lines: Link.isMem, Link.MemRel
+Link.Regs: 2 definitions, 35 lines: Link.xreg, Link.xval
+Link.State: 3 definitions, 32 lines: Link.attrs, Link.regions, Link.Good
+Link.Step: 1 definitions, 6 lines: Link.Rel
+Official: 9 definitions, 44 lines: Chip.pcOf, Chip.WordAt, Chip.Shows, Chip.plainOf, Chip.OfficialStep, Chip.GapLoad, Chip.NoPriv, Chip.EndsWith, Chip.Raised
+RiscvFloat: 2 definitions, 8 lines: Chip.StartsFrom, Chip.HoldsRun
+Step32: 48 definitions, 260 lines: Step32.Word, Step32.Byte, Step32.Reg, Step32.State, Step32.State.x, Step32.State.setX, Step32.isRam, Step32.isText, Step32.isGap, Step32.isRodata, Step32.isCode, Step32.Width.casesOn, Step32.instDecidableEqWidth, Step32.Width.bytes, Step32.State.load8, Step32.State.load16, Step32.State.load32, Step32.State.load, Step32.State.store, Step32.aligned, Step32.Alu.casesOn, Step32.Cond.casesOn, Step32.Inst.casesOn, Step32.opcode, Step32.rd, Step32.funct3, Step32.rs1, Step32.rs2, Step32.funct7, Step32.immI, Step32.immS, Step32.immB, Step32.immU, Step32.immJ, Step32.Decoded.casesOn, Step32.decodeOp, Step32.decode, Step32.ofInt, Step32.alu, Step32.cond, Step32.Fault.casesOn, Step32.Fault.code, Step32.Outcome, Step32.State.advance, Step32.jump, Step32.exec, Step32.stepWord, Step32.step
+in all 415 definitions on 1547 lines; the data: 18615 lines
+
+-------- the chat: chat_serves_riscv
+ChatRiscv: 9 definitions, 47 lines: Chip.Side, Chip.PrintCall, Chip.OfficialChat, Chip.isWord, Chip.visible, Chip.trailing, Chip.Side.KeepsPace, Chip.PlainCode, Chip.Keeps
+Chip.Again: 1 definitions, 2 lines: Chip.shiftS
+Chip.Arith: 1 definitions, 2 lines: Chip.WellIn
+Chip.ArithModel: 3 definitions, 7 lines: Chip.near, Chip.step8, Chip.round8
+Chip.Between: 2 definitions, 3 lines: Chip.qOpen, Chip.qClose
+Chip.ChatBegin: 1 definitions, 3 lines: Chip.ChatStarts
+Chip.ChatDialog: 2 definitions, 10 lines: Chip.Caught.env, Chip.Waits
+Chip.ChatRun: 6 definitions, 29 lines: Chip.charTok, Chip.signs, Chip.readCode, Chip.codeTok, Chip.ChatNext, Chip.ChatRuns
+Chip.ChatText: 6 definitions, 24 lines: Chip.Caught, Chip.Caught.add, Chip.Caught.text, Chip.CapIs, Chip.Catching, Chip.Zeroed
+Chip.Circuit: 2 definitions, 16 lines: Chip.T0, Chip.ff
+Chip.Decode: 3 definitions, 16 lines: Chip.pairs, Chip.unitsOf, Chip.unpack
+Chip.Exit: 1 definitions, 2 lines: Chip.codeBit
+Chip.FloatAtt: 2 definitions, 6 lines: Chip.Live, Chip.Kept
+Chip.FloatBits: 1 definitions, 2 lines: Chip.SameSt
+Chip.FloatChk: 1 definitions, 2 lines: Chip.cntHead
+Chip.FloatFF: 3 definitions, 8 lines: Chip.termsOf, Chip.downTerms, Chip.mix
+Chip.FloatRun: 3 definitions, 10 lines: Chip.AtRow, Chip.outTerms, Chip.Cache
+Chip.FloatTab: 2 definitions, 8 lines: Chip.TabRows, Chip.KeptC
+Chip.Form: 4 definitions, 8 lines: Chip.Form, Chip.dim, Chip.smul, Chip.B
+Chip.HeadData: 2 definitions, 11 lines: Chip.rowsOf, Chip.unpackRows
+Chip.Heads: 5 definitions, 20 lines: Chip.pieceF, Chip.regSrc, Chip.regCols, Chip.numbered, Chip.RRow
+Chip.HeadsFront: 1 definitions, 2 lines: Chip.CntRow
+Chip.Host: 9 definitions, 51 lines: Chip.pack, Chip.opNum, Chip.immNum, Chip.condNum, Chip.loadNum, Chip.storeNum, Chip.goodTarget, Chip.romWord, Chip.Own
+Chip.Ids: 10 definitions, 16 lines: Chip.catFrom, Chip.cat, Chip.isV, Chip.isF1, Chip.isF2, Chip.pV, Chip.pF0, Chip.pF1, Chip.pF2, Chip.linkId
+Chip.Known: 1 definitions, 4 lines: Chip.famSize
+Chip.Lib32: 10 definitions, 71 lines: Chip.Bits24, Chip.Op32, Chip.Ieee32, Chip.InRange, Chip.Lim, Chip.Finite32, Chip.Round16, Chip.Sum32, Chip.LibRow, Chip.Lib
+Chip.LibNorm: 9 definitions, 47 lines: Chip.OneOver, Chip.squares, Chip.FactorLines, Chip.LibFactor, Chip.EntryLines, Chip.LibNormG, Chip.LibNorm, Chip.InnerLines, Chip.LibNormIn
+Chip.LibRun: 11 definitions, 83 lines: Chip.LibLin, Chip.UnitLines, Chip.LibUnits, Chip.FFLines, Chip.LibFF, Chip.LibChan, Chip.ValueLines, Chip.LibHead, Chip.AttLines, Chip.LibAtt, Chip.LibAt
+Chip.LibStep: 4 definitions, 37 lines: Chip.products, Chip.LibUnit, Chip.StepLines, Chip.LibStep
+Chip.Machine: 44 definitions, 62 lines: Chip.M.Tok, Chip.M.Word, Chip.M.Env, Chip.M.State, Chip.M.State.get, Chip.M.byte, Chip.M.oLUI, Chip.M.oAUIPC, Chip.M.oADDI, Chip.M.oSLTI, Chip.M.oSLTIU, Chip.M.oXORI, Chip.M.oORI, Chip.M.oANDI, Chip.M.oSLLI, Chip.M.oSRLI, Chip.M.oSRAI, Chip.M.oADD, Chip.M.oSUB, Chip.M.oSLL, Chip.M.oSLT, Chip.M.oSLTU, Chip.M.oXOR, Chip.M.oSRL, Chip.M.oSRA, Chip.M.oOR, Chip.M.oAND, Chip.M.oLB, Chip.M.oLH, Chip.M.oLW, Chip.M.oLBU, Chip.M.oLHU, Chip.M.oSB, Chip.M.oSH, Chip.M.oSW, Chip.M.oBEQ, Chip.M.oBNE, Chip.M.oBLT, Chip.M.oBGE, Chip.M.oBLTU, Chip.M.oBGEU, Chip.M.oJAL, Chip.M.oJALR, Chip.M.oFENCE
+Chip.MachineM: 11 definitions, 11 lines: Chip.M.oMUL, Chip.M.oMULH, Chip.M.oMULHSU, Chip.M.oMULHU, Chip.M.oDIV, Chip.M.oDIVU, Chip.M.oREM, Chip.M.oREMU, Chip.M.oSH1ADD, Chip.M.oSH2ADD, Chip.M.oSH3ADD
+Chip.Net: 2 definitions, 16 lines: Chip.hd, Chip.kind
+Chip.Next: 1 definitions, 2 lines: Chip.rowCol
+Chip.Raw: 4 definitions, 14 lines: Chip.ival, Chip.val16, Chip.Raw, Chip.Col
+Chip.Rows: 8 definitions, 58 lines: Chip.famBase, Chip.tokOf, Chip.bitP, Chip.signP, Chip.chipPat, Chip.echo, Chip.textPat, Chip.vrow
+Chip.Same: 1 definitions, 2 lines: Chip.codeAddr
+Chip.Step: 1 definitions, 7 lines: Chip.Tabs
+Chip.Table: 2 definitions, 4 lines: Chip.St, Chip.States
+Chip.Trace: 17 definitions, 58 lines: Chip.rowOf, Chip.bitRow, Chip.tableRow, Chip.twoWords, Chip.RCol, Chip.rc0, Chip.rc, Chip.rcN, Chip.colSum, Chip.RegRows, Chip.RamRow, Chip.ramIdx, Chip.quoRow, Chip.QuoRows, Chip.Clean, Chip.BitTable, Chip.Loaded
+Link.Basic: 8 definitions, 15 lines: Link.OState, Link.Res, Link.zeroReg, Link.val, Link.Full, Link.wr, Link.wm, Link.run
+Link.ExecLoad: 1 definitions, 2 lines: Link.isMem
+Link.Regs: 2 definitions, 35 lines: Link.xreg, Link.xval
+Link.State: 3 definitions, 32 lines: Link.attrs, Link.regions, Link.Good
+Official: 10 definitions, 42 lines: Chip.pcOf, Chip.WordAt, Chip.Shows, Chip.plainOf, Chip.OfficialStep, Chip.GapLoad, Chip.resume, Chip.putBytes, Chip.putText, Chip.Returned
+Step32: 29 definitions, 138 lines: Step32.Word, Step32.Byte, Step32.Reg, Step32.State, Step32.State.x, Step32.isRam, Step32.isText, Step32.isGap, Step32.isRodata, Step32.isCode, Step32.Width.casesOn, Step32.State.load32, Step32.Alu.casesOn, Step32.Cond.casesOn, Step32.Inst.casesOn, Step32.opcode, Step32.rd, Step32.funct3, Step32.rs1, Step32.rs2, Step32.funct7, Step32.immI, Step32.immS, Step32.immB, Step32.immU, Step32.immJ, Step32.Decoded.casesOn, Step32.decodeOp, Step32.decode
+in all 259 definitions on 1045 lines; the data: 18615 lines
+
+-------- the chat without a condition on the program, and the calculator: chat_serves_faultless, calculator_serves_riscv, calculator_call_serves, calculator_call_exists, calculator_call_tokens
+Calc.Call: 7 definitions, 15 lines: Calc.waitRegs, Calc.waitRam, Calc.waitPc, Calc.rodata, Calc.callRows, Calc.callTokens, Calc.callAnswer
+Calc.Program: 1 definitions, 2765 lines: Calc.program
+Calc.Sim: 4 definitions, 7 lines: Calc.Word, Calc.rg, Calc.by8, Calc.pack
+ChatCalc: 1 definitions, 2 lines: Chip.HoldsCalculator
+ChatCalcCall: 1 definitions, 4 lines: Chip.calcStart
+ChatClean: 2 definitions, 5 lines: Chip.FaultTok, Chip.LastEmpty
+ChatRiscv: 8 definitions, 45 lines: Chip.Side, Chip.PrintCall, Chip.OfficialChat, Chip.isWord, Chip.visible, Chip.trailing, Chip.Side.KeepsPace, Chip.PlainCode
+ChatTotal: 1 definitions, 2 lines: Chip.sinceCall
+Chip.Again: 1 definitions, 2 lines: Chip.shiftS
+Chip.Arith: 1 definitions, 2 lines: Chip.WellIn
+Chip.ArithModel: 3 definitions, 7 lines: Chip.near, Chip.step8, Chip.round8
+Chip.Between: 2 definitions, 3 lines: Chip.qOpen, Chip.qClose
+Chip.ChatBegin: 2 definitions, 5 lines: Chip.Caught.nothing, Chip.ChatStarts
+Chip.ChatDialog: 2 definitions, 10 lines: Chip.Caught.env, Chip.Waits
+Chip.ChatRun: 7 definitions, 33 lines: Chip.charTok, Chip.signs, Chip.readCode, Chip.codeTok, Chip.ChatNext, Chip.ChatRuns, Chip.WithVocabulary
+Chip.ChatText: 6 definitions, 24 lines: Chip.Caught, Chip.Caught.add, Chip.Caught.text, Chip.CapIs, Chip.Catching, Chip.Zeroed
+Chip.Circuit: 2 definitions, 16 lines: Chip.T0, Chip.ff
+Chip.Decode: 3 definitions, 16 lines: Chip.pairs, Chip.unitsOf, Chip.unpack
+Chip.Exit: 1 definitions, 2 lines: Chip.codeBit
+Chip.FloatAtt: 2 definitions, 6 lines: Chip.Live, Chip.Kept
+Chip.FloatBits: 1 definitions, 2 lines: Chip.SameSt
+Chip.FloatChk: 1 definitions, 2 lines: Chip.cntHead
+Chip.FloatFF: 3 definitions, 8 lines: Chip.termsOf, Chip.downTerms, Chip.mix
+Chip.FloatRun: 3 definitions, 10 lines: Chip.AtRow, Chip.outTerms, Chip.Cache
+Chip.FloatTab: 2 definitions, 8 lines: Chip.TabRows, Chip.KeptC
+Chip.Form: 4 definitions, 8 lines: Chip.Form, Chip.dim, Chip.smul, Chip.B
+Chip.HeadData: 2 definitions, 11 lines: Chip.rowsOf, Chip.unpackRows
+Chip.Heads: 5 definitions, 20 lines: Chip.pieceF, Chip.regSrc, Chip.regCols, Chip.numbered, Chip.RRow
+Chip.HeadsFront: 1 definitions, 2 lines: Chip.CntRow
+Chip.Host: 9 definitions, 51 lines: Chip.pack, Chip.opNum, Chip.immNum, Chip.condNum, Chip.loadNum, Chip.storeNum, Chip.goodTarget, Chip.romWord, Chip.Own
+Chip.Ids: 10 definitions, 16 lines: Chip.catFrom, Chip.cat, Chip.isV, Chip.isF1, Chip.isF2, Chip.pV, Chip.pF0, Chip.pF1, Chip.pF2, Chip.linkId
+Chip.Known: 1 definitions, 4 lines: Chip.famSize
+Chip.Lib32: 10 definitions, 71 lines: Chip.Bits24, Chip.Op32, Chip.Ieee32, Chip.InRange, Chip.Lim, Chip.Finite32, Chip.Round16, Chip.Sum32, Chip.LibRow, Chip.Lib
+Chip.LibNorm: 9 definitions, 47 lines: Chip.OneOver, Chip.squares, Chip.FactorLines, Chip.LibFactor, Chip.EntryLines, Chip.LibNormG, Chip.LibNorm, Chip.InnerLines, Chip.LibNormIn
+Chip.LibRun: 11 definitions, 83 lines: Chip.LibLin, Chip.UnitLines, Chip.LibUnits, Chip.FFLines, Chip.LibFF, Chip.LibChan, Chip.ValueLines, Chip.LibHead, Chip.AttLines, Chip.LibAtt, Chip.LibAt
+Chip.LibStep: 4 definitions, 37 lines: Chip.products, Chip.LibUnit, Chip.StepLines, Chip.LibStep
+Chip.Machine: 45 definitions, 63 lines: Chip.M.Tok, Chip.M.fFLT, Chip.M.Word, Chip.M.Env, Chip.M.State, Chip.M.State.get, Chip.M.byte, Chip.M.oLUI, Chip.M.oAUIPC, Chip.M.oADDI, Chip.M.oSLTI, Chip.M.oSLTIU, Chip.M.oXORI, Chip.M.oORI, Chip.M.oANDI, Chip.M.oSLLI, Chip.M.oSRLI, Chip.M.oSRAI, Chip.M.oADD, Chip.M.oSUB, Chip.M.oSLL, Chip.M.oSLT, Chip.M.oSLTU, Chip.M.oXOR, Chip.M.oSRL, Chip.M.oSRA, Chip.M.oOR, Chip.M.oAND, Chip.M.oLB, Chip.M.oLH, Chip.M.oLW, Chip.M.oLBU, Chip.M.oLHU, Chip.M.oSB, Chip.M.oSH, Chip.M.oSW, Chip.M.oBEQ, Chip.M.oBNE, Chip.M.oBLT, Chip.M.oBGE, Chip.M.oBLTU, Chip.M.oBGEU, Chip.M.oJAL, Chip.M.oJALR, Chip.M.oFENCE
+Chip.MachineM: 11 definitions, 11 lines: Chip.M.oMUL, Chip.M.oMULH, Chip.M.oMULHSU, Chip.M.oMULHU, Chip.M.oDIV, Chip.M.oDIVU, Chip.M.oREM, Chip.M.oREMU, Chip.M.oSH1ADD, Chip.M.oSH2ADD, Chip.M.oSH3ADD
+Chip.Main: 1 definitions, 2 lines: Chip.idOf
+Chip.Net: 2 definitions, 16 lines: Chip.hd, Chip.kind
+Chip.Next: 1 definitions, 2 lines: Chip.rowCol
+Chip.Raw: 4 definitions, 14 lines: Chip.ival, Chip.val16, Chip.Raw, Chip.Col
+Chip.Rows: 9 definitions, 60 lines: Chip.famBase, Chip.tokId, Chip.tokOf, Chip.bitP, Chip.signP, Chip.chipPat, Chip.echo, Chip.textPat, Chip.vrow
+Chip.Same: 2 definitions, 11 lines: Chip.codeAddr, Chip.Same
+Chip.Step: 1 definitions, 7 lines: Chip.Tabs
+Chip.Table: 2 definitions, 4 lines: Chip.St, Chip.States
+Chip.Trace: 17 definitions, 58 lines: Chip.rowOf, Chip.bitRow, Chip.tableRow, Chip.twoWords, Chip.RCol, Chip.rc0, Chip.rc, Chip.rcN, Chip.colSum, Chip.RegRows, Chip.RamRow, Chip.ramIdx, Chip.quoRow, Chip.QuoRows, Chip.Clean, Chip.BitTable, Chip.Loaded
+Link.Basic: 8 definitions, 15 lines: Link.OState, Link.Res, Link.zeroReg, Link.val, Link.Full, Link.wr, Link.wm, Link.run
+Link.ExecLoad: 1 definitions, 2 lines: Link.isMem
+Link.Regs: 2 definitions, 35 lines: Link.xreg, Link.xval
+Link.State: 3 definitions, 32 lines: Link.attrs, Link.regions, Link.Good
+Official: 8 definitions, 34 lines: Chip.pcOf, Chip.WordAt, Chip.Shows, Chip.OfficialStep, Chip.resume, Chip.putBytes, Chip.putText, Chip.Returned
+Step32: 28 definitions, 136 lines: Step32.Word, Step32.Byte, Step32.Reg, Step32.State, Step32.State.x, Step32.isRam, Step32.isText, Step32.isRodata, Step32.isCode, Step32.Width.casesOn, Step32.State.load32, Step32.Alu.casesOn, Step32.Cond.casesOn, Step32.Inst.casesOn, Step32.opcode, Step32.rd, Step32.funct3, Step32.rs1, Step32.rs2, Step32.funct7, Step32.immI, Step32.immS, Step32.immB, Step32.immU, Step32.immJ, Step32.Decoded.casesOn, Step32.decodeOp, Step32.decode
+in all 278 definitions on 3853 lines; the data: 18615 lines
+
+-------- the program that adds: sum_serves, sum_total, sum_no_fault, sum_chat, sum_once, reply_two, reply_right
+Adder.Program: 1 definitions, 113 lines: Adder.program
+Adder.Spec: 17 definitions, 53 lines: Adder.behind, Adder.expression, Adder.value, Adder.Term, Adder.Blank, Adder.Term.Ok, Adder.Term.text, Adder.IsSum, Adder.decimal, Adder.error, Adder.frame, Adder.St, Adder.more, Adder.read, Adder.total, Adder.answer, Adder.codes
+ChatAnswers: 1 definitions, 2 lines: Chip.HoldsCode
+ChatClean: 2 definitions, 5 lines: Chip.FaultTok, Chip.LastEmpty
+ChatExist: 1 definitions, 2 lines: Chip.Quiet
+ChatRiscv: 3 definitions, 8 lines: Chip.isWord, Chip.visible, Chip.PlainCode
+ChatSum: 2 definitions, 4 lines: Chip.tokenChars, Chip.replyTo
+ChatTotal: 1 definitions, 2 lines: Chip.sinceCall
+Chip.Again: 1 definitions, 2 lines: Chip.shiftS
+Chip.Arith: 1 definitions, 2 lines: Chip.WellIn
+Chip.ArithModel: 3 definitions, 7 lines: Chip.near, Chip.step8, Chip.round8
+Chip.Between: 2 definitions, 3 lines: Chip.qOpen, Chip.qClose
+Chip.ChatBegin: 2 definitions, 5 lines: Chip.Caught.nothing, Chip.ChatStarts
+Chip.ChatDialog: 2 definitions, 10 lines: Chip.Caught.env, Chip.Waits
+Chip.ChatRun: 7 definitions, 33 lines: Chip.charTok, Chip.signs, Chip.readCode, Chip.codeTok, Chip.ChatNext, Chip.ChatRuns, Chip.WithVocabulary
+Chip.ChatText: 5 definitions, 17 lines: Chip.Caught, Chip.Caught.text, Chip.CapIs, Chip.Catching, Chip.Zeroed
+Chip.Circuit: 2 definitions, 16 lines: Chip.T0, Chip.ff
+Chip.Decode: 3 definitions, 16 lines: Chip.pairs, Chip.unitsOf, Chip.unpack
+Chip.Exit: 1 definitions, 2 lines: Chip.codeBit
+Chip.FloatAtt: 2 definitions, 6 lines: Chip.Live, Chip.Kept
+Chip.FloatBits: 1 definitions, 2 lines: Chip.SameSt
+Chip.FloatChk: 1 definitions, 2 lines: Chip.cntHead
+Chip.FloatFF: 3 definitions, 8 lines: Chip.termsOf, Chip.downTerms, Chip.mix
+Chip.FloatRun: 3 definitions, 10 lines: Chip.AtRow, Chip.outTerms, Chip.Cache
+Chip.FloatTab: 2 definitions, 8 lines: Chip.TabRows, Chip.KeptC
+Chip.Form: 4 definitions, 8 lines: Chip.Form, Chip.dim, Chip.smul, Chip.B
+Chip.HeadData: 2 definitions, 11 lines: Chip.rowsOf, Chip.unpackRows
+Chip.Heads: 5 definitions, 20 lines: Chip.pieceF, Chip.regSrc, Chip.regCols, Chip.numbered, Chip.RRow
+Chip.HeadsFront: 1 definitions, 2 lines: Chip.CntRow
+Chip.Host: 9 definitions, 51 lines: Chip.pack, Chip.opNum, Chip.immNum, Chip.condNum, Chip.loadNum, Chip.storeNum, Chip.goodTarget, Chip.romWord, Chip.Own
+Chip.Ids: 10 definitions, 16 lines: Chip.catFrom, Chip.cat, Chip.isV, Chip.isF1, Chip.isF2, Chip.pV, Chip.pF0, Chip.pF1, Chip.pF2, Chip.linkId
+Chip.Known: 1 definitions, 4 lines: Chip.famSize
+Chip.Lib32: 10 definitions, 71 lines: Chip.Bits24, Chip.Op32, Chip.Ieee32, Chip.InRange, Chip.Lim, Chip.Finite32, Chip.Round16, Chip.Sum32, Chip.LibRow, Chip.Lib
+Chip.LibNorm: 9 definitions, 47 lines: Chip.OneOver, Chip.squares, Chip.FactorLines, Chip.LibFactor, Chip.EntryLines, Chip.LibNormG, Chip.LibNorm, Chip.InnerLines, Chip.LibNormIn
+Chip.LibRun: 11 definitions, 83 lines: Chip.LibLin, Chip.UnitLines, Chip.LibUnits, Chip.FFLines, Chip.LibFF, Chip.LibChan, Chip.ValueLines, Chip.LibHead, Chip.AttLines, Chip.LibAtt, Chip.LibAt
+Chip.LibStep: 4 definitions, 37 lines: Chip.products, Chip.LibUnit, Chip.StepLines, Chip.LibStep
+Chip.Machine: 45 definitions, 63 lines: Chip.M.Tok, Chip.M.fFLT, Chip.M.Word, Chip.M.Env, Chip.M.State, Chip.M.State.get, Chip.M.byte, Chip.M.oLUI, Chip.M.oAUIPC, Chip.M.oADDI, Chip.M.oSLTI, Chip.M.oSLTIU, Chip.M.oXORI, Chip.M.oORI, Chip.M.oANDI, Chip.M.oSLLI, Chip.M.oSRLI, Chip.M.oSRAI, Chip.M.oADD, Chip.M.oSUB, Chip.M.oSLL, Chip.M.oSLT, Chip.M.oSLTU, Chip.M.oXOR, Chip.M.oSRL, Chip.M.oSRA, Chip.M.oOR, Chip.M.oAND, Chip.M.oLB, Chip.M.oLH, Chip.M.oLW, Chip.M.oLBU, Chip.M.oLHU, Chip.M.oSB, Chip.M.oSH, Chip.M.oSW, Chip.M.oBEQ, Chip.M.oBNE, Chip.M.oBLT, Chip.M.oBGE, Chip.M.oBLTU, Chip.M.oBGEU, Chip.M.oJAL, Chip.M.oJALR, Chip.M.oFENCE
+Chip.MachineM: 11 definitions, 11 lines: Chip.M.oMUL, Chip.M.oMULH, Chip.M.oMULHSU, Chip.M.oMULHU, Chip.M.oDIV, Chip.M.oDIVU, Chip.M.oREM, Chip.M.oREMU, Chip.M.oSH1ADD, Chip.M.oSH2ADD, Chip.M.oSH3ADD
+Chip.Main: 1 definitions, 2 lines: Chip.idOf
+Chip.Net: 2 definitions, 16 lines: Chip.hd, Chip.kind
+Chip.Next: 1 definitions, 2 lines: Chip.rowCol
+Chip.Raw: 4 definitions, 14 lines: Chip.ival, Chip.val16, Chip.Raw, Chip.Col
+Chip.Rows: 9 definitions, 60 lines: Chip.famBase, Chip.tokId, Chip.tokOf, Chip.bitP, Chip.signP, Chip.chipPat, Chip.echo, Chip.textPat, Chip.vrow
+Chip.Same: 1 definitions, 2 lines: Chip.codeAddr
+Chip.Step: 1 definitions, 7 lines: Chip.Tabs
+Chip.Table: 2 definitions, 4 lines: Chip.St, Chip.States
+Chip.Trace: 17 definitions, 58 lines: Chip.rowOf, Chip.bitRow, Chip.tableRow, Chip.twoWords, Chip.RCol, Chip.rc0, Chip.rc, Chip.rcN, Chip.colSum, Chip.RegRows, Chip.RamRow, Chip.ramIdx, Chip.quoRow, Chip.QuoRows, Chip.Clean, Chip.BitTable, Chip.Loaded
+Link.Basic: 4 definitions, 7 lines: Link.OState, Link.zeroReg, Link.val, Link.Full
+Link.Regs: 2 definitions, 35 lines: Link.xreg, Link.xval
+Link.State: 3 definitions, 32 lines: Link.attrs, Link.regions, Link.Good
+Official: 3 definitions, 15 lines: Chip.pcOf, Chip.WordAt, Chip.Shows
+Step32: 21 definitions, 121 lines: Step32.Word, Step32.Reg, Step32.isCode, Step32.Width.casesOn, Step32.Alu.casesOn, Step32.Cond.casesOn, Step32.Inst.casesOn, Step32.opcode, Step32.rd, Step32.funct3, Step32.rs1, Step32.rs2, Step32.funct7, Step32.immI, Step32.immS, Step32.immB, Step32.immU, Step32.immJ, Step32.Decoded.casesOn, Step32.decodeOp, Step32.decode
+in all 262 definitions on 1137 lines; the data: 18615 lines
+
+-------- the three together: a single run, the chat with the calculator, the sum: library_runs_riscv, library_ends_riscv, library_serves_riscv, chat_serves_riscv, chat_serves_faultless, calculator_serves_riscv, calculator_call_serves, sum_serves, sum_total, reply_right
+Adder.Program: 1 definitions, 113 lines: Adder.program
+Adder.Spec: 17 definitions, 53 lines: Adder.behind, Adder.expression, Adder.value, Adder.Term, Adder.Blank, Adder.Term.Ok, Adder.Term.text, Adder.IsSum, Adder.decimal, Adder.error, Adder.frame, Adder.St, Adder.more, Adder.read, Adder.total, Adder.answer, Adder.codes
+Calc.Call: 6 definitions, 13 lines: Calc.waitRegs, Calc.waitRam, Calc.waitPc, Calc.rodata, Calc.callRows, Calc.callAnswer
+Calc.Program: 1 definitions, 2765 lines: Calc.program
+Calc.Sim: 4 definitions, 7 lines: Calc.Word, Calc.rg, Calc.by8, Calc.pack
+ChatAnswers: 1 definitions, 2 lines: Chip.HoldsCode
+ChatCalc: 1 definitions, 2 lines: Chip.HoldsCalculator
+ChatCalcCall: 1 definitions, 4 lines: Chip.calcStart
+ChatClean: 2 definitions, 5 lines: Chip.FaultTok, Chip.LastEmpty
+ChatRiscv: 9 definitions, 47 lines: Chip.Side, Chip.PrintCall, Chip.OfficialChat, Chip.isWord, Chip.visible, Chip.trailing, Chip.Side.KeepsPace, Chip.PlainCode, Chip.Keeps
+ChatSum: 2 definitions, 4 lines: Chip.tokenChars, Chip.replyTo
+ChatTotal: 1 definitions, 2 lines: Chip.sinceCall
+Chip.Again: 1 definitions, 2 lines: Chip.shiftS
+Chip.Arith: 2 definitions, 4 lines: Chip.Short, Chip.WellIn
+Chip.ArithModel: 3 definitions, 7 lines: Chip.near, Chip.step8, Chip.round8
+Chip.Between: 2 definitions, 3 lines: Chip.qOpen, Chip.qClose
+Chip.Call: 1 definitions, 4 lines: Chip.served
+Chip.ChatBegin: 2 definitions, 5 lines: Chip.Caught.nothing, Chip.ChatStarts
+Chip.ChatDialog: 2 definitions, 10 lines: Chip.Caught.env, Chip.Waits
+Chip.ChatRun: 6 definitions, 29 lines: Chip.charTok, Chip.signs, Chip.readCode, Chip.codeTok, Chip.ChatNext, Chip.ChatRuns
+Chip.ChatText: 6 definitions, 24 lines: Chip.Caught, Chip.Caught.add, Chip.Caught.text, Chip.CapIs, Chip.Catching, Chip.Zeroed
+Chip.Circuit: 2 definitions, 16 lines: Chip.T0, Chip.ff
+Chip.Decode: 3 definitions, 16 lines: Chip.pairs, Chip.unitsOf, Chip.unpack
+Chip.DivAll: 2 definitions, 4 lines: Chip.digAt, Chip.absV
+Chip.DivDigit: 2 definitions, 4 lines: Chip.len16, Chip.startK
+Chip.Exit: 1 definitions, 2 lines: Chip.codeBit
+Chip.FloatAtt: 2 definitions, 6 lines: Chip.Live, Chip.Kept
+Chip.FloatBits: 1 definitions, 2 lines: Chip.SameSt
+Chip.FloatChk: 1 definitions, 2 lines: Chip.cntHead
+Chip.FloatFF: 4 definitions, 10 lines: Chip.termsOf, Chip.downTerms, Chip.withText, Chip.mix
+Chip.FloatMain: 1 definitions, 5 lines: Chip.Before3
+Chip.FloatRun: 3 definitions, 10 lines: Chip.AtRow, Chip.outTerms, Chip.Cache
+Chip.FloatSay: 8 definitions, 50 lines: Chip.behindQ, Chip.prods, Chip.LayerQ, Chip.MutedQ, Chip.Way, Chip.OutQ, Chip.StoredQ, Chip.TailQ
+Chip.FloatTab: 2 definitions, 8 lines: Chip.TabRows, Chip.KeptC
+Chip.Follow: 3 definitions, 13 lines: Chip.OneStep, Chip.Records, Chip.refreshOf
+Chip.Form: 4 definitions, 8 lines: Chip.Form, Chip.dim, Chip.smul, Chip.B
+Chip.HeadData: 2 definitions, 11 lines: Chip.rowsOf, Chip.unpackRows
+Chip.Heads: 5 definitions, 20 lines: Chip.pieceF, Chip.regSrc, Chip.regCols, Chip.numbered, Chip.RRow
+Chip.HeadsFront: 1 definitions, 2 lines: Chip.CntRow
+Chip.Host: 9 definitions, 51 lines: Chip.pack, Chip.opNum, Chip.immNum, Chip.condNum, Chip.loadNum, Chip.storeNum, Chip.goodTarget, Chip.romWord, Chip.Own
+Chip.Ids: 62 definitions, 68 lines: Chip.catFrom, Chip.cat, Chip.isV, Chip.isF1, Chip.isF2, Chip.pV, Chip.pF0, Chip.pF1, Chip.pF2, Chip.linkId, Chip.uILLEGAL, Chip.uLUI, Chip.uAUIPC, Chip.uADDI, Chip.uSLTI, Chip.uSLTIU, Chip.uXORI, Chip.uORI, Chip.uANDI, Chip.uSLLI, Chip.uSRLI, Chip.uSRAI, Chip.uADD, Chip.uSUB, Chip.uSLL, Chip.uSLT, Chip.uSLTU, Chip.uXOR, Chip.uSRL, Chip.uSRA, Chip.uOR, Chip.uAND, Chip.uLB, Chip.uLH, Chip.uLW, Chip.uLBU, Chip.uLHU, Chip.uSB, Chip.uSH, Chip.uSW, Chip.uBEQ, Chip.uBNE, Chip.uBLT, Chip.uBGE, Chip.uBLTU, Chip.uBGEU, Chip.uJAL, Chip.uJALR, Chip.uECALL, Chip.uEBREAK, Chip.uFENCE, Chip.uMUL, Chip.uMULH, Chip.uMULHSU, Chip.uMULHU, Chip.uDIV, Chip.uDIVU, Chip.uREM, Chip.uREMU, Chip.uSH1ADD, Chip.uSH2ADD, Chip.uSH3ADD
+Chip.Known: 1 definitions, 4 lines: Chip.famSize
+Chip.Lib32: 10 definitions, 71 lines: Chip.Bits24, Chip.Op32, Chip.Ieee32, Chip.InRange, Chip.Lim, Chip.Finite32, Chip.Round16, Chip.Sum32, Chip.LibRow, Chip.Lib
+Chip.LibNorm: 9 definitions, 47 lines: Chip.OneOver, Chip.squares, Chip.FactorLines, Chip.LibFactor, Chip.EntryLines, Chip.LibNormG, Chip.LibNorm, Chip.InnerLines, Chip.LibNormIn
+Chip.LibRun: 15 definitions, 127 lines: Chip.LibLin, Chip.UnitLines, Chip.LibUnits, Chip.FFLines, Chip.LibFF, Chip.LibChan, Chip.ValueLines, Chip.LibHead, Chip.AttLines, Chip.LibAtt, Chip.LibAt, Chip.LibGoes, Chip.LibAllGo, Chip.LibScores, Chip.LibRuns
+Chip.LibSampler: 7 definitions, 31 lines: Chip.round32, Chip.Over32, Chip.Greatest, Chip.ArgLines, Chip.LibArg, Chip.LibShare, Chip.LibSampler
+Chip.LibStep: 4 definitions, 37 lines: Chip.products, Chip.LibUnit, Chip.StepLines, Chip.LibStep
+Chip.LibSum: 2 definitions, 4 lines: Chip.stepP, Chip.roundP
+Chip.Machine: 90 definitions, 208 lines: Chip.M.Tok, Chip.M.fV, Chip.M.fF0, Chip.M.fF1, Chip.M.fF2, Chip.M.fJ, Chip.M.fR, Chip.M.fFLT, Chip.M.fHEX, Chip.M.fQS, Chip.M.fQD, Chip.M.fNT, Chip.M.fST0, Chip.M.fST1, Chip.M.fSS0, Chip.M.fSS1, Chip.M.fHALT, Chip.M.fGO, Chip.M.Word, Chip.M.Env, Chip.M.State, Chip.M.State.get, Chip.M.State.set, Chip.M.State.pc, Chip.M.State.jump, Chip.M.State.next, Chip.M.byte, Chip.M.opOf, Chip.M.rdOf, Chip.M.rs1Of, Chip.M.rs2Of, Chip.M.spareOf, Chip.M.immOf, Chip.M.boffOf, Chip.M.jtgtOf, Chip.M.upperOf, Chip.M.badOf, Chip.M.valRec, Chip.M.faultRec, Chip.M.Step, Chip.M.oLUI, Chip.M.oAUIPC, Chip.M.oADDI, Chip.M.oSLTI, Chip.M.oSLTIU, Chip.M.oXORI, Chip.M.oORI, Chip.M.oANDI, Chip.M.oSLLI, Chip.M.oSRLI, Chip.M.oSRAI, Chip.M.oADD, Chip.M.oSUB, Chip.M.oSLL, Chip.M.oSLT, Chip.M.oSLTU, Chip.M.oXOR, Chip.M.oSRL, Chip.M.oSRA, Chip.M.oOR, Chip.M.oAND, Chip.M.oLB, Chip.M.oLH, Chip.M.oLW, Chip.M.oLBU, Chip.M.oLHU, Chip.M.oSB, Chip.M.oSH, Chip.M.oSW, Chip.M.oBEQ, Chip.M.oBNE, Chip.M.oBLT, Chip.M.oBGE, Chip.M.oBLTU, Chip.M.oBGEU, Chip.M.oJAL, Chip.M.oJALR, Chip.M.oFENCE, Chip.M.oECALL, Chip.M.alu, Chip.M.cond, Chip.M.loadSize, Chip.M.storeSize, Chip.M.readWord, Chip.M.lane, Chip.M.putLane, Chip.M.stop, Chip.M.call, Chip.M.finish, Chip.M.step
+Chip.MachineM: 18 definitions, 52 lines: Chip.M.oMUL, Chip.M.oMULH, Chip.M.oMULHSU, Chip.M.oMULHU, Chip.M.oDIV, Chip.M.oDIVU, Chip.M.oREM, Chip.M.oREMU, Chip.M.oSH1ADD, Chip.M.oSH2ADD, Chip.M.oSH3ADD, Chip.M.mulAlu, Chip.M.divAlu, Chip.M.firstDigit, Chip.M.quotDigit, Chip.M.digitRec, Chip.M.finishDiv, Chip.M.stepM
+Chip.Main: 2 definitions, 10 lines: Chip.idOf, Chip.Holding
+Chip.MulCols: 2 definitions, 3 lines: Chip.opsMUL, Chip.opsDIV
+Chip.Net: 5 definitions, 26 lines: Chip.hd, Chip.kind, Chip.writes, Chip.Silent, Chip.Early
+Chip.Next: 1 definitions, 2 lines: Chip.rowCol
+Chip.PosIn: 1 definitions, 4 lines: Chip.baseOps
+Chip.PosM: 1 definitions, 2 lines: Chip.mOps
+Chip.Raw: 7 definitions, 25 lines: Chip.ival, Chip.val16, Chip.Raw, Chip.Col, Chip.rdot, Chip.rawU, Chip.rawMlp
+Chip.Rows: 9 definitions, 60 lines: Chip.famBase, Chip.tokId, Chip.tokOf, Chip.bitP, Chip.signP, Chip.chipPat, Chip.echo, Chip.textPat, Chip.vrow
+Chip.Runs: 2 definitions, 7 lines: Chip.runOps, Chip.Said
+Chip.Same: 2 definitions, 11 lines: Chip.codeAddr, Chip.Same
+Chip.SameFault: 2 definitions, 7 lines: Chip.causeOf, Chip.faultToks
+Chip.Sampler: 5 definitions, 21 lines: Chip.Sampler, Chip.Sampler.probs, Chip.Temp, Chip.Modest, Chip.CanTake
+Chip.Signs: 4 definitions, 8 lines: Chip.sgn, Chip.isNeg, Chip.inv, Chip.mag
+Chip.Step: 1 definitions, 7 lines: Chip.Tabs
+Chip.Table: 2 definitions, 4 lines: Chip.St, Chip.States
+Chip.Targets: 1 definitions, 2 lines: Chip.opsZBA
+Chip.Trace: 17 definitions, 58 lines: Chip.rowOf, Chip.bitRow, Chip.tableRow, Chip.twoWords, Chip.RCol, Chip.rc0, Chip.rc, Chip.rcN, Chip.colSum, Chip.RegRows, Chip.RamRow, Chip.ramIdx, Chip.quoRow, Chip.QuoRows, Chip.Clean, Chip.BitTable, Chip.Loaded
+Link.Basic: 8 definitions, 15 lines: Link.OState, Link.Res, Link.zeroReg, Link.val, Link.Full, Link.wr, Link.wm, Link.run
+Link.ExecLoad: 2 definitions, 3 lines: Link.isMem, Link.MemRel
+Link.Regs: 2 definitions, 35 lines: Link.xreg, Link.xval
+Link.State: 3 definitions, 32 lines: Link.attrs, Link.regions, Link.Good
+Link.Step: 1 definitions, 6 lines: Link.Rel
+Official: 13 definitions, 59 lines: Chip.pcOf, Chip.WordAt, Chip.Shows, Chip.plainOf, Chip.OfficialStep, Chip.GapLoad, Chip.NoPriv, Chip.EndsWith, Chip.resume, Chip.putBytes, Chip.putText, Chip.Raised, Chip.Returned
+RiscvFloat: 2 definitions, 8 lines: Chip.StartsFrom, Chip.HoldsRun
+Step32: 48 definitions, 260 lines: Step32.Word, Step32.Byte, Step32.Reg, Step32.State, Step32.State.x, Step32.State.setX, Step32.isRam, Step32.isText, Step32.isGap, Step32.isRodata, Step32.isCode, Step32.Width.casesOn, Step32.instDecidableEqWidth, Step32.Width.bytes, Step32.State.load8, Step32.State.load16, Step32.State.load32, Step32.State.load, Step32.State.store, Step32.aligned, Step32.Alu.casesOn, Step32.Cond.casesOn, Step32.Inst.casesOn, Step32.opcode, Step32.rd, Step32.funct3, Step32.rs1, Step32.rs2, Step32.funct7, Step32.immI, Step32.immS, Step32.immB, Step32.immU, Step32.immJ, Step32.Decoded.casesOn, Step32.decodeOp, Step32.decode, Step32.ofInt, Step32.alu, Step32.cond, Step32.Fault.casesOn, Step32.Fault.code, Step32.Outcome, Step32.State.advance, Step32.jump, Step32.exec, Step32.stepWord, Step32.step
+in all 488 definitions on 4669 lines; the data: 18615 lines
+
+-------- a single run under the rules in between: published_model_runs_riscv, published_model_ends_riscv, published_model_serves_riscv
+Chip.Arith: 9 definitions, 49 lines: Chip.Short, Chip.Multiple, Chip.WellIn, Chip.Exact24, Chip.Arith, Chip.nz, Chip.RowRule, Chip.Low, Chip.NormRule
+Chip.Call: 1 definitions, 4 lines: Chip.served
+Chip.Circuit: 2 definitions, 16 lines: Chip.T0, Chip.ff
+Chip.Decode: 3 definitions, 16 lines: Chip.pairs, Chip.unitsOf, Chip.unpack
+Chip.DivAll: 2 definitions, 4 lines: Chip.digAt, Chip.absV
+Chip.DivDigit: 2 definitions, 4 lines: Chip.len16, Chip.startK
+Chip.Exit: 1 definitions, 2 lines: Chip.codeBit
+Chip.FloatAtt: 2 definitions, 6 lines: Chip.Live, Chip.Kept
+Chip.FloatBits: 1 definitions, 2 lines: Chip.SameSt
+Chip.FloatChk: 1 definitions, 2 lines: Chip.cntHead
+Chip.FloatFF: 7 definitions, 23 lines: Chip.termsOf, Chip.Prods, Chip.downTerms, Chip.withText, Chip.mix, Chip.StreamNorm, Chip.FFRun
+Chip.FloatHead: 2 definitions, 24 lines: Chip.StateRule, Chip.ReadRule
+Chip.FloatMain: 2 definitions, 12 lines: Chip.Before3, Chip.Runs
+Chip.FloatRun: 8 definitions, 36 lines: Chip.AtRow, Chip.Lin, Chip.Chan, Chip.HeadRun, Chip.outTerms, Chip.AttRun, Chip.Cache, Chip.FAt
+Chip.FloatSay: 12 definitions, 76 lines: Chip.behindQ, Chip.prods, Chip.NormRuleG, Chip.LayerQ, Chip.MutedQ, Chip.Way, Chip.Goes, Chip.AllGo, Chip.OutQ, Chip.StoredQ, Chip.TailQ, Chip.ScoresF
+Chip.FloatTab: 2 definitions, 8 lines: Chip.TabRows, Chip.KeptC
+Chip.Follow: 3 definitions, 13 lines: Chip.OneStep, Chip.Records, Chip.refreshOf
+Chip.Form: 4 definitions, 8 lines: Chip.Form, Chip.dim, Chip.smul, Chip.B
+Chip.HeadData: 2 definitions, 11 lines: Chip.rowsOf, Chip.unpackRows
+Chip.Heads: 5 definitions, 20 lines: Chip.pieceF, Chip.regSrc, Chip.regCols, Chip.numbered, Chip.RRow
+Chip.HeadsFront: 1 definitions, 2 lines: Chip.CntRow
+Chip.Host: 9 definitions, 51 lines: Chip.pack, Chip.opNum, Chip.immNum, Chip.condNum, Chip.loadNum, Chip.storeNum, Chip.goodTarget, Chip.romWord, Chip.Own
+Chip.Ids: 62 definitions, 68 lines: Chip.catFrom, Chip.cat, Chip.isV, Chip.isF1, Chip.isF2, Chip.pV, Chip.pF0, Chip.pF1, Chip.pF2, Chip.linkId, Chip.uILLEGAL, Chip.uLUI, Chip.uAUIPC, Chip.uADDI, Chip.uSLTI, Chip.uSLTIU, Chip.uXORI, Chip.uORI, Chip.uANDI, Chip.uSLLI, Chip.uSRLI, Chip.uSRAI, Chip.uADD, Chip.uSUB, Chip.uSLL, Chip.uSLT, Chip.uSLTU, Chip.uXOR, Chip.uSRL, Chip.uSRA, Chip.uOR, Chip.uAND, Chip.uLB, Chip.uLH, Chip.uLW, Chip.uLBU, Chip.uLHU, Chip.uSB, Chip.uSH, Chip.uSW, Chip.uBEQ, Chip.uBNE, Chip.uBLT, Chip.uBGE, Chip.uBLTU, Chip.uBGEU, Chip.uJAL, Chip.uJALR, Chip.uECALL, Chip.uEBREAK, Chip.uFENCE, Chip.uMUL, Chip.uMULH, Chip.uMULHSU, Chip.uMULHU, Chip.uDIV, Chip.uDIVU, Chip.uREM, Chip.uREMU, Chip.uSH1ADD, Chip.uSH2ADD, Chip.uSH3ADD
+Chip.Machine: 90 definitions, 208 lines: Chip.M.Tok, Chip.M.fV, Chip.M.fF0, Chip.M.fF1, Chip.M.fF2, Chip.M.fJ, Chip.M.fR, Chip.M.fFLT, Chip.M.fHEX, Chip.M.fQS, Chip.M.fQD, Chip.M.fNT, Chip.M.fST0, Chip.M.fST1, Chip.M.fSS0, Chip.M.fSS1, Chip.M.fHALT, Chip.M.fGO, Chip.M.Word, Chip.M.Env, Chip.M.State, Chip.M.State.get, Chip.M.State.set, Chip.M.State.pc, Chip.M.State.jump, Chip.M.State.next, Chip.M.byte, Chip.M.opOf, Chip.M.rdOf, Chip.M.rs1Of, Chip.M.rs2Of, Chip.M.spareOf, Chip.M.immOf, Chip.M.boffOf, Chip.M.jtgtOf, Chip.M.upperOf, Chip.M.badOf, Chip.M.valRec, Chip.M.faultRec, Chip.M.Step, Chip.M.oLUI, Chip.M.oAUIPC, Chip.M.oADDI, Chip.M.oSLTI, Chip.M.oSLTIU, Chip.M.oXORI, Chip.M.oORI, Chip.M.oANDI, Chip.M.oSLLI, Chip.M.oSRLI, Chip.M.oSRAI, Chip.M.oADD, Chip.M.oSUB, Chip.M.oSLL, Chip.M.oSLT, Chip.M.oSLTU, Chip.M.oXOR, Chip.M.oSRL, Chip.M.oSRA, Chip.M.oOR, Chip.M.oAND, Chip.M.oLB, Chip.M.oLH, Chip.M.oLW, Chip.M.oLBU, Chip.M.oLHU, Chip.M.oSB, Chip.M.oSH, Chip.M.oSW, Chip.M.oBEQ, Chip.M.oBNE, Chip.M.oBLT, Chip.M.oBGE, Chip.M.oBLTU, Chip.M.oBGEU, Chip.M.oJAL, Chip.M.oJALR, Chip.M.oFENCE, Chip.M.oECALL, Chip.M.alu, Chip.M.cond, Chip.M.loadSize, Chip.M.storeSize, Chip.M.readWord, Chip.M.lane, Chip.M.putLane, Chip.M.stop, Chip.M.call, Chip.M.finish, Chip.M.step
+Chip.MachineM: 18 definitions, 52 lines: Chip.M.oMUL, Chip.M.oMULH, Chip.M.oMULHSU, Chip.M.oMULHU, Chip.M.oDIV, Chip.M.oDIVU, Chip.M.oREM, Chip.M.oREMU, Chip.M.oSH1ADD, Chip.M.oSH2ADD, Chip.M.oSH3ADD, Chip.M.mulAlu, Chip.M.divAlu, Chip.M.firstDigit, Chip.M.quotDigit, Chip.M.digitRec, Chip.M.finishDiv, Chip.M.stepM
+Chip.Main: 2 definitions, 10 lines: Chip.idOf, Chip.Holding
+Chip.MulCols: 2 definitions, 3 lines: Chip.opsMUL, Chip.opsDIV
+Chip.Net: 5 definitions, 26 lines: Chip.hd, Chip.kind, Chip.writes, Chip.Silent, Chip.Early
+Chip.Next: 1 definitions, 2 lines: Chip.rowCol
+Chip.PosIn: 1 definitions, 4 lines: Chip.baseOps
+Chip.PosM: 1 definitions, 2 lines: Chip.mOps
+Chip.Raw: 7 definitions, 25 lines: Chip.ival, Chip.val16, Chip.Raw, Chip.Col, Chip.rdot, Chip.rawU, Chip.rawMlp
+Chip.Rows: 9 definitions, 60 lines: Chip.famBase, Chip.tokId, Chip.tokOf, Chip.bitP, Chip.signP, Chip.chipPat, Chip.echo, Chip.textPat, Chip.vrow
+Chip.Runs: 2 definitions, 7 lines: Chip.runOps, Chip.Said
+Chip.Same: 1 definitions, 2 lines: Chip.codeAddr
+Chip.SameFault: 2 definitions, 7 lines: Chip.causeOf, Chip.faultToks
+Chip.Sampler: 6 definitions, 38 lines: Chip.Sampler, Chip.Sampler.probs, Chip.Temp, Chip.Modest, Chip.SamplerRules, Chip.CanTake
+Chip.Signs: 4 definitions, 8 lines: Chip.sgn, Chip.isNeg, Chip.inv, Chip.mag
+Chip.Step: 1 definitions, 7 lines: Chip.Tabs
+Chip.Table: 2 definitions, 4 lines: Chip.St, Chip.States
+Chip.Targets: 1 definitions, 2 lines: Chip.opsZBA
+Chip.Trace: 17 definitions, 58 lines: Chip.rowOf, Chip.bitRow, Chip.tableRow, Chip.twoWords, Chip.RCol, Chip.rc0, Chip.rc, Chip.rcN, Chip.colSum, Chip.RegRows, Chip.RamRow, Chip.ramIdx, Chip.quoRow, Chip.QuoRows, Chip.Clean, Chip.BitTable, Chip.Loaded
+Link.Basic: 6 definitions, 11 lines: Link.OState, Link.Res, Link.zeroReg, Link.val, Link.Full, Link.run
+Link.ExecLoad: 2 definitions, 3 lines: Link.isMem, Link.MemRel
+Link.Regs: 2 definitions, 35 lines: Link.xreg, Link.xval
+Link.State: 3 definitions, 32 lines: Link.attrs, Link.regions, Link.Good
+Link.Step: 1 definitions, 6 lines: Link.Rel
+Official: 9 definitions, 44 lines: Chip.pcOf, Chip.WordAt, Chip.Shows, Chip.plainOf, Chip.OfficialStep, Chip.GapLoad, Chip.NoPriv, Chip.EndsWith, Chip.Raised
+RiscvFloat: 2 definitions, 8 lines: Chip.StartsFrom, Chip.HoldsRun
+Step32: 48 definitions, 260 lines: Step32.Word, Step32.Byte, Step32.Reg, Step32.State, Step32.State.x, Step32.State.setX, Step32.isRam, Step32.isText, Step32.isGap, Step32.isRodata, Step32.isCode, Step32.Width.casesOn, Step32.instDecidableEqWidth, Step32.Width.bytes, Step32.State.load8, Step32.State.load16, Step32.State.load32, Step32.State.load, Step32.State.store, Step32.aligned, Step32.Alu.casesOn, Step32.Cond.casesOn, Step32.Inst.casesOn, Step32.opcode, Step32.rd, Step32.funct3, Step32.rs1, Step32.rs2, Step32.funct7, Step32.immI, Step32.immS, Step32.immB, Step32.immU, Step32.immJ, Step32.Decoded.casesOn, Step32.decodeOp, Step32.decode, Step32.ofInt, Step32.alu, Step32.cond, Step32.Fault.casesOn, Step32.Fault.code, Step32.Outcome, Step32.State.advance, Step32.jump, Step32.exec, Step32.stepWord, Step32.step
+in all 388 definitions on 1381 lines; the data: 18615 lines
+
+-------- a single run in exact arithmetic: model_runs_riscv, model_ends_riscv, model_serves_riscv
+Chip.Call: 1 definitions, 4 lines: Chip.served
+Chip.Circuit: 2 definitions, 16 lines: Chip.T0, Chip.ff
+Chip.Decode: 3 definitions, 16 lines: Chip.pairs, Chip.unitsOf, Chip.unpack
+Chip.DivAll: 2 definitions, 4 lines: Chip.digAt, Chip.absV
+Chip.DivDigit: 2 definitions, 4 lines: Chip.len16, Chip.startK
+Chip.Exit: 1 definitions, 2 lines: Chip.codeBit
+Chip.Follow: 3 definitions, 13 lines: Chip.OneStep, Chip.Records, Chip.refreshOf
+Chip.Form: 4 definitions, 8 lines: Chip.Form, Chip.dim, Chip.smul, Chip.B
+Chip.HeadData: 2 definitions, 11 lines: Chip.rowsOf, Chip.unpackRows
+Chip.Heads: 5 definitions, 20 lines: Chip.pieceF, Chip.regSrc, Chip.regCols, Chip.numbered, Chip.RRow
+Chip.HeadsFront: 1 definitions, 2 lines: Chip.CntRow
+Chip.Host: 9 definitions, 51 lines: Chip.pack, Chip.opNum, Chip.immNum, Chip.condNum, Chip.loadNum, Chip.storeNum, Chip.goodTarget, Chip.romWord, Chip.Own
+Chip.Ids: 62 definitions, 68 lines: Chip.catFrom, Chip.cat, Chip.isV, Chip.isF1, Chip.isF2, Chip.pV, Chip.pF0, Chip.pF1, Chip.pF2, Chip.linkId, Chip.uILLEGAL, Chip.uLUI, Chip.uAUIPC, Chip.uADDI, Chip.uSLTI, Chip.uSLTIU, Chip.uXORI, Chip.uORI, Chip.uANDI, Chip.uSLLI, Chip.uSRLI, Chip.uSRAI, Chip.uADD, Chip.uSUB, Chip.uSLL, Chip.uSLT, Chip.uSLTU, Chip.uXOR, Chip.uSRL, Chip.uSRA, Chip.uOR, Chip.uAND, Chip.uLB, Chip.uLH, Chip.uLW, Chip.uLBU, Chip.uLHU, Chip.uSB, Chip.uSH, Chip.uSW, Chip.uBEQ, Chip.uBNE, Chip.uBLT, Chip.uBGE, Chip.uBLTU, Chip.uBGEU, Chip.uJAL, Chip.uJALR, Chip.uECALL, Chip.uEBREAK, Chip.uFENCE, Chip.uMUL, Chip.uMULH, Chip.uMULHSU, Chip.uMULHU, Chip.uDIV, Chip.uDIVU, Chip.uREM, Chip.uREMU, Chip.uSH1ADD, Chip.uSH2ADD, Chip.uSH3ADD
+Chip.Machine: 90 definitions, 208 lines: Chip.M.Tok, Chip.M.fV, Chip.M.fF0, Chip.M.fF1, Chip.M.fF2, Chip.M.fJ, Chip.M.fR, Chip.M.fFLT, Chip.M.fHEX, Chip.M.fQS, Chip.M.fQD, Chip.M.fNT, Chip.M.fST0, Chip.M.fST1, Chip.M.fSS0, Chip.M.fSS1, Chip.M.fHALT, Chip.M.fGO, Chip.M.Word, Chip.M.Env, Chip.M.State, Chip.M.State.get, Chip.M.State.set, Chip.M.State.pc, Chip.M.State.jump, Chip.M.State.next, Chip.M.byte, Chip.M.opOf, Chip.M.rdOf, Chip.M.rs1Of, Chip.M.rs2Of, Chip.M.spareOf, Chip.M.immOf, Chip.M.boffOf, Chip.M.jtgtOf, Chip.M.upperOf, Chip.M.badOf, Chip.M.valRec, Chip.M.faultRec, Chip.M.Step, Chip.M.oLUI, Chip.M.oAUIPC, Chip.M.oADDI, Chip.M.oSLTI, Chip.M.oSLTIU, Chip.M.oXORI, Chip.M.oORI, Chip.M.oANDI, Chip.M.oSLLI, Chip.M.oSRLI, Chip.M.oSRAI, Chip.M.oADD, Chip.M.oSUB, Chip.M.oSLL, Chip.M.oSLT, Chip.M.oSLTU, Chip.M.oXOR, Chip.M.oSRL, Chip.M.oSRA, Chip.M.oOR, Chip.M.oAND, Chip.M.oLB, Chip.M.oLH, Chip.M.oLW, Chip.M.oLBU, Chip.M.oLHU, Chip.M.oSB, Chip.M.oSH, Chip.M.oSW, Chip.M.oBEQ, Chip.M.oBNE, Chip.M.oBLT, Chip.M.oBGE, Chip.M.oBLTU, Chip.M.oBGEU, Chip.M.oJAL, Chip.M.oJALR, Chip.M.oFENCE, Chip.M.oECALL, Chip.M.alu, Chip.M.cond, Chip.M.loadSize, Chip.M.storeSize, Chip.M.readWord, Chip.M.lane, Chip.M.putLane, Chip.M.stop, Chip.M.call, Chip.M.finish, Chip.M.step
+Chip.MachineM: 18 definitions, 52 lines: Chip.M.oMUL, Chip.M.oMULH, Chip.M.oMULHSU, Chip.M.oMULHU, Chip.M.oDIV, Chip.M.oDIVU, Chip.M.oREM, Chip.M.oREMU, Chip.M.oSH1ADD, Chip.M.oSH2ADD, Chip.M.oSH3ADD, Chip.M.mulAlu, Chip.M.divAlu, Chip.M.firstDigit, Chip.M.quotDigit, Chip.M.digitRec, Chip.M.finishDiv, Chip.M.stepM
+Chip.Main: 5 definitions, 28 lines: Chip.Tail, Chip.Picks, Chip.Greedily, Chip.idOf, Chip.Holding
+Chip.MulCols: 2 definitions, 3 lines: Chip.opsMUL, Chip.opsDIV
+Chip.Net: 14 definitions, 64 lines: Chip.hd, Chip.kind, Chip.chan, Chip.onR, Chip.newR, Chip.formR, Chip.stepR, Chip.addR, Chip.attR, Chip.writes, Chip.Silent, Chip.Early, Chip.At, Chip.NetTo
+Chip.Next: 1 definitions, 2 lines: Chip.rowCol
+Chip.PosIn: 1 definitions, 4 lines: Chip.baseOps
+Chip.PosM: 1 definitions, 2 lines: Chip.mOps
+Chip.Raw: 7 definitions, 25 lines: Chip.ival, Chip.val16, Chip.Raw, Chip.Col, Chip.rdot, Chip.rawU, Chip.rawMlp
+Chip.Rows: 9 definitions, 60 lines: Chip.famBase, Chip.tokId, Chip.tokOf, Chip.bitP, Chip.signP, Chip.chipPat, Chip.echo, Chip.textPat, Chip.vrow
+Chip.Runs: 2 definitions, 7 lines: Chip.runOps, Chip.Said
+Chip.Same: 1 definitions, 2 lines: Chip.codeAddr
+Chip.SameFault: 2 definitions, 7 lines: Chip.causeOf, Chip.faultToks
+Chip.Say: 12 definitions, 49 lines: Chip.Stream, Chip.behind, Chip.NormOf, Chip.Shuts, Chip.Layer, Chip.times, Chip.Passes, Chip.Muted, Chip.Out, Chip.score, Chip.Stored, Chip.PassAll
+Chip.Signs: 4 definitions, 8 lines: Chip.sgn, Chip.isNeg, Chip.inv, Chip.mag
+Chip.Step: 1 definitions, 7 lines: Chip.Tabs
+Chip.Table: 4 definitions, 9 lines: Chip.St, Chip.fade, Chip.readCol, Chip.States
+Chip.Targets: 1 definitions, 2 lines: Chip.opsZBA
+Chip.Trace: 17 definitions, 58 lines: Chip.rowOf, Chip.bitRow, Chip.tableRow, Chip.twoWords, Chip.RCol, Chip.rc0, Chip.rc, Chip.rcN, Chip.colSum, Chip.RegRows, Chip.RamRow, Chip.ramIdx, Chip.quoRow, Chip.QuoRows, Chip.Clean, Chip.BitTable, Chip.Loaded
+Link.Basic: 6 definitions, 11 lines: Link.OState, Link.Res, Link.zeroReg, Link.val, Link.Full, Link.run
+Link.ExecLoad: 2 definitions, 3 lines: Link.isMem, Link.MemRel
+Link.Regs: 2 definitions, 35 lines: Link.xreg, Link.xval
+Link.State: 3 definitions, 32 lines: Link.attrs, Link.regions, Link.Good
+Link.Step: 1 definitions, 6 lines: Link.Rel
+Official: 9 definitions, 44 lines: Chip.pcOf, Chip.WordAt, Chip.Shows, Chip.plainOf, Chip.OfficialStep, Chip.GapLoad, Chip.NoPriv, Chip.EndsWith, Chip.Raised
+Step32: 48 definitions, 260 lines: Step32.Word, Step32.Byte, Step32.Reg, Step32.State, Step32.State.x, Step32.State.setX, Step32.isRam, Step32.isText, Step32.isGap, Step32.isRodata, Step32.isCode, Step32.Width.casesOn, Step32.instDecidableEqWidth, Step32.Width.bytes, Step32.State.load8, Step32.State.load16, Step32.State.load32, Step32.State.load, Step32.State.store, Step32.aligned, Step32.Alu.casesOn, Step32.Cond.casesOn, Step32.Inst.casesOn, Step32.opcode, Step32.rd, Step32.funct3, Step32.rs1, Step32.rs2, Step32.funct7, Step32.immI, Step32.immS, Step32.immB, Step32.immU, Step32.immJ, Step32.Decoded.casesOn, Step32.decodeOp, Step32.decode, Step32.ofInt, Step32.alu, Step32.cond, Step32.Fault.casesOn, Step32.Fault.code, Step32.Outcome, Step32.State.advance, Step32.jump, Step32.exec, Step32.stepWord, Step32.step
+in all 360 definitions on 1207 lines; the data: 18615 lines
+
+-------- later calls in one conversation, in exact arithmetic: call_runs_riscv, call_ends_riscv, call_serves_riscv
+Chip.Again: 1 definitions, 2 lines: Chip.shiftS
+Chip.Between: 4 definitions, 8 lines: Chip.qOpen, Chip.qClose, Chip.Closed, Chip.ShortCalls
+Chip.Call: 1 definitions, 4 lines: Chip.served
+Chip.Circuit: 2 definitions, 16 lines: Chip.T0, Chip.ff
+Chip.Conversation: 1 definitions, 6 lines: Chip.Waiting
+Chip.Decode: 3 definitions, 16 lines: Chip.pairs, Chip.unitsOf, Chip.unpack
+Chip.DivAll: 2 definitions, 4 lines: Chip.digAt, Chip.absV
+Chip.DivDigit: 2 definitions, 4 lines: Chip.len16, Chip.startK
+Chip.Exit: 1 definitions, 2 lines: Chip.codeBit
+Chip.Follow: 3 definitions, 13 lines: Chip.OneStep, Chip.Records, Chip.refreshOf
+Chip.Form: 4 definitions, 8 lines: Chip.Form, Chip.dim, Chip.smul, Chip.B
+Chip.HeadData: 2 definitions, 11 lines: Chip.rowsOf, Chip.unpackRows
+Chip.Heads: 5 definitions, 20 lines: Chip.pieceF, Chip.regSrc, Chip.regCols, Chip.numbered, Chip.RRow
+Chip.HeadsFront: 1 definitions, 2 lines: Chip.CntRow
+Chip.Host: 9 definitions, 51 lines: Chip.pack, Chip.opNum, Chip.immNum, Chip.condNum, Chip.loadNum, Chip.storeNum, Chip.goodTarget, Chip.romWord, Chip.Own
+Chip.Ids: 62 definitions, 68 lines: Chip.catFrom, Chip.cat, Chip.isV, Chip.isF1, Chip.isF2, Chip.pV, Chip.pF0, Chip.pF1, Chip.pF2, Chip.linkId, Chip.uILLEGAL, Chip.uLUI, Chip.uAUIPC, Chip.uADDI, Chip.uSLTI, Chip.uSLTIU, Chip.uXORI, Chip.uORI, Chip.uANDI, Chip.uSLLI, Chip.uSRLI, Chip.uSRAI, Chip.uADD, Chip.uSUB, Chip.uSLL, Chip.uSLT, Chip.uSLTU, Chip.uXOR, Chip.uSRL, Chip.uSRA, Chip.uOR, Chip.uAND, Chip.uLB, Chip.uLH, Chip.uLW, Chip.uLBU, Chip.uLHU, Chip.uSB, Chip.uSH, Chip.uSW, Chip.uBEQ, Chip.uBNE, Chip.uBLT, Chip.uBGE, Chip.uBLTU, Chip.uBGEU, Chip.uJAL, Chip.uJALR, Chip.uECALL, Chip.uEBREAK, Chip.uFENCE, Chip.uMUL, Chip.uMULH, Chip.uMULHSU, Chip.uMULHU, Chip.uDIV, Chip.uDIVU, Chip.uREM, Chip.uREMU, Chip.uSH1ADD, Chip.uSH2ADD, Chip.uSH3ADD
+Chip.Later: 1 definitions, 5 lines: Chip.Talk
+Chip.Machine: 90 definitions, 208 lines: Chip.M.Tok, Chip.M.fV, Chip.M.fF0, Chip.M.fF1, Chip.M.fF2, Chip.M.fJ, Chip.M.fR, Chip.M.fFLT, Chip.M.fHEX, Chip.M.fQS, Chip.M.fQD, Chip.M.fNT, Chip.M.fST0, Chip.M.fST1, Chip.M.fSS0, Chip.M.fSS1, Chip.M.fHALT, Chip.M.fGO, Chip.M.Word, Chip.M.Env, Chip.M.State, Chip.M.State.get, Chip.M.State.set, Chip.M.State.pc, Chip.M.State.jump, Chip.M.State.next, Chip.M.byte, Chip.M.opOf, Chip.M.rdOf, Chip.M.rs1Of, Chip.M.rs2Of, Chip.M.spareOf, Chip.M.immOf, Chip.M.boffOf, Chip.M.jtgtOf, Chip.M.upperOf, Chip.M.badOf, Chip.M.valRec, Chip.M.faultRec, Chip.M.Step, Chip.M.oLUI, Chip.M.oAUIPC, Chip.M.oADDI, Chip.M.oSLTI, Chip.M.oSLTIU, Chip.M.oXORI, Chip.M.oORI, Chip.M.oANDI, Chip.M.oSLLI, Chip.M.oSRLI, Chip.M.oSRAI, Chip.M.oADD, Chip.M.oSUB, Chip.M.oSLL, Chip.M.oSLT, Chip.M.oSLTU, Chip.M.oXOR, Chip.M.oSRL, Chip.M.oSRA, Chip.M.oOR, Chip.M.oAND, Chip.M.oLB, Chip.M.oLH, Chip.M.oLW, Chip.M.oLBU, Chip.M.oLHU, Chip.M.oSB, Chip.M.oSH, Chip.M.oSW, Chip.M.oBEQ, Chip.M.oBNE, Chip.M.oBLT, Chip.M.oBGE, Chip.M.oBLTU, Chip.M.oBGEU, Chip.M.oJAL, Chip.M.oJALR, Chip.M.oFENCE, Chip.M.oECALL, Chip.M.alu, Chip.M.cond, Chip.M.loadSize, Chip.M.storeSize, Chip.M.readWord, Chip.M.lane, Chip.M.putLane, Chip.M.stop, Chip.M.call, Chip.M.finish, Chip.M.step
+Chip.MachineM: 18 definitions, 52 lines: Chip.M.oMUL, Chip.M.oMULH, Chip.M.oMULHSU, Chip.M.oMULHU, Chip.M.oDIV, Chip.M.oDIVU, Chip.M.oREM, Chip.M.oREMU, Chip.M.oSH1ADD, Chip.M.oSH2ADD, Chip.M.oSH3ADD, Chip.M.mulAlu, Chip.M.divAlu, Chip.M.firstDigit, Chip.M.quotDigit, Chip.M.digitRec, Chip.M.finishDiv, Chip.M.stepM
+Chip.Main: 4 definitions, 22 lines: Chip.Tail, Chip.Picks, Chip.idOf, Chip.Holding
+Chip.MulCols: 2 definitions, 3 lines: Chip.opsMUL, Chip.opsDIV
+Chip.Net: 14 definitions, 64 lines: Chip.hd, Chip.kind, Chip.chan, Chip.onR, Chip.newR, Chip.formR, Chip.stepR, Chip.addR, Chip.attR, Chip.writes, Chip.Silent, Chip.Early, Chip.At, Chip.NetTo
+Chip.Next: 1 definitions, 2 lines: Chip.rowCol
+Chip.PosIn: 1 definitions, 4 lines: Chip.baseOps
+Chip.PosM: 1 definitions, 2 lines: Chip.mOps
+Chip.Raw: 7 definitions, 25 lines: Chip.ival, Chip.val16, Chip.Raw, Chip.Col, Chip.rdot, Chip.rawU, Chip.rawMlp
+Chip.Rows: 9 definitions, 60 lines: Chip.famBase, Chip.tokId, Chip.tokOf, Chip.bitP, Chip.signP, Chip.chipPat, Chip.echo, Chip.textPat, Chip.vrow
+Chip.Runs: 2 definitions, 7 lines: Chip.runOps, Chip.Said
+Chip.Same: 1 definitions, 2 lines: Chip.codeAddr
+Chip.SameFault: 2 definitions, 7 lines: Chip.causeOf, Chip.faultToks
+Chip.Say: 12 definitions, 49 lines: Chip.Stream, Chip.behind, Chip.NormOf, Chip.Shuts, Chip.Layer, Chip.times, Chip.Passes, Chip.Muted, Chip.Out, Chip.score, Chip.Stored, Chip.PassAll
+Chip.Signs: 4 definitions, 8 lines: Chip.sgn, Chip.isNeg, Chip.inv, Chip.mag
+Chip.Step: 1 definitions, 7 lines: Chip.Tabs
+Chip.Table: 4 definitions, 9 lines: Chip.St, Chip.fade, Chip.readCol, Chip.States
+Chip.Targets: 1 definitions, 2 lines: Chip.opsZBA
+Chip.Trace: 17 definitions, 58 lines: Chip.rowOf, Chip.bitRow, Chip.tableRow, Chip.twoWords, Chip.RCol, Chip.rc0, Chip.rc, Chip.rcN, Chip.colSum, Chip.RegRows, Chip.RamRow, Chip.ramIdx, Chip.quoRow, Chip.QuoRows, Chip.Clean, Chip.BitTable, Chip.Loaded
+Link.Basic: 8 definitions, 15 lines: Link.OState, Link.Res, Link.zeroReg, Link.val, Link.Full, Link.wr, Link.wm, Link.run
+Link.ExecLoad: 2 definitions, 3 lines: Link.isMem, Link.MemRel
+Link.Regs: 2 definitions, 35 lines: Link.xreg, Link.xval
+Link.State: 3 definitions, 32 lines: Link.attrs, Link.regions, Link.Good
+Link.Step: 1 definitions, 6 lines: Link.Rel
+Official: 13 definitions, 59 lines: Chip.pcOf, Chip.WordAt, Chip.Shows, Chip.plainOf, Chip.OfficialStep, Chip.GapLoad, Chip.NoPriv, Chip.EndsWith, Chip.resume, Chip.putBytes, Chip.putText, Chip.Raised, Chip.Returned
+Step32: 48 definitions, 260 lines: Step32.Word, Step32.Byte, Step32.Reg, Step32.State, Step32.State.x, Step32.State.setX, Step32.isRam, Step32.isText, Step32.isGap, Step32.isRodata, Step32.isCode, Step32.Width.casesOn, Step32.instDecidableEqWidth, Step32.Width.bytes, Step32.State.load8, Step32.State.load16, Step32.State.load32, Step32.State.load, Step32.State.store, Step32.aligned, Step32.Alu.casesOn, Step32.Cond.casesOn, Step32.Inst.casesOn, Step32.opcode, Step32.rd, Step32.funct3, Step32.rs1, Step32.rs2, Step32.funct7, Step32.immI, Step32.immS, Step32.immB, Step32.immU, Step32.immJ, Step32.Decoded.casesOn, Step32.decodeOp, Step32.decode, Step32.ofInt, Step32.alu, Step32.cond, Step32.Fault.casesOn, Step32.Fault.code, Step32.Outcome, Step32.State.advance, Step32.jump, Step32.exec, Step32.stepWord, Step32.step
+in all 372 definitions on 1241 lines; the data: 18615 lines

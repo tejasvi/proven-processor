@@ -1,0 +1,428 @@
+The runs from which the numbers in README.md are taken: output of check.sh, and what measure.py found.
+Virtual machines with 60 threads of an AMD EPYC 9B14: runs 1, 3, 4 and 5 with 472 GB of memory, run 2 on another machine with 236 GB; low priority, other work beside them.
+axioms.txt was printed by Lean (lean Axioms.lean) from the files that the first build made.  In the tables of measure.py 1 GB is 2^30 bytes.
+
+=== 1. the record build, 8 files at the same time, then side by side every module once more and the two kernels on the finished theorems: python3 measure.py . 8 run.log MODULES=1
+
+2027-01-01T08:00:52Z Lean (version 4.35.0-rc3, x86_64-unknown-linux-gnu, commit 470d5ce1400764999581fd26d5d72b00d990b0f4, Release)
+2027-01-01T08:00:52Z proof: 436 files, 82155 lines, sha256 over the sorted list be4e9ee660b99179c58f4bc9f00f8850cc91d4019b5992b600fa6101e9a4ad95
+2027-01-01T08:00:52Z official model: 128 files, sha256 over the sorted list 54cf2f0f02e46d783911cbdc002496238d773847a119ec2e5ab080783006dbcd; runtime library 65105b2ada8ba7eae9efa359753cbe08d04e7c669b56bd250dcf91616652e50f; mathlib c55e6e786f49471c72fbddbec5415808896aec1e
+2027-01-01T08:00:52Z 1 build, 8 jobs, from an empty folder
+2027-01-01T08:17:15Z built in 983 s: Build completed successfully (9494 jobs).
+2027-01-01T08:17:16Z every module once more, 4 at the same time
+2027-01-01T08:17:16Z 2 two kernels, side by side, each from an empty environment: Chip.chat_serves_riscv Chip.chat_serves_only Chip.chat_run_exists Chip.chat_serves_faultless Chip.calculator_serves_riscv Chip.calculator_call_serves Chip.calculator_call_exists Chip.calculator_call_tokens Chip.sum_serves Chip.sum_total Chip.sum_no_fault Chip.sum_chat Chip.sum_once Chip.reply_two Chip.reply_right Chip.hi_chat Chip.library_runs_riscv Chip.library_ends_riscv Chip.library_serves_riscv Chip.library_hashes Chip.library_run_exists Chip.library_hash_exists Chip.lib_exists Chip.libSampler_exists Chip.LibRow.rule Chip.LibStep.state Chip.LibStep.read Chip.LibNorm.rule Chip.LibNormG.rule Chip.LibNormIn.rule Chip.LibSampler.rules Chip.LibRuns.rule Chip.unitRow_row Chip.published_model_runs_riscv Chip.published_model_ends_riscv Chip.published_model_serves_riscv Chip.published_run_exists Chip.HoldsRun.bits Chip.HoldsRun.count Chip.published_model_hashes Chip.official_hashes Chip.hash_run_exists Chip.model_runs_riscv Chip.model_ends_riscv Chip.model_serves_riscv Chip.riscv_run_exists Chip.call_runs_riscv Chip.call_ends_riscv Chip.call_serves_riscv Chip.call_run_exists Chip.model_sharp Chip.Remembers.kept Chip.ten_instructions same_word Link.decode_official Link.official_step Link.official_run_ticks Link.official_from_start 
+export: 30.95 s 7355624 kB
+2027-01-01T08:17:47Z export: 7989108 lines
+2027-01-01T08:33:40Z nanoda: rc 0; Checked 42892 declarations with no typechecker errors, 1 pretty printer errors: [     "Unable to print axioms", ] 953.35 s 67149628 kB 
+2027-01-01T08:50:35Z every module once more: rc 0 for 533 of 533, 1999 s, largest 33653072 kB
+2027-01-01T09:25:36Z Lean's own kernel: rc 0; Lean default kernel accepts the solution 4068.61 s 27893420 kB 
+2027-01-01T09:25:36Z 3 axioms
+'Chip.chat_serves_riscv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.chat_serves_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.chat_run_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.chat_serves_faultless' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.calculator_serves_riscv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.calculator_call_serves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.calculator_call_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.calculator_call_tokens' depends on axioms: [propext]
+'Chip.sum_serves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.sum_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.sum_no_fault' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.sum_chat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.sum_once' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.reply_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.reply_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.hi_chat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.library_runs_riscv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.library_ends_riscv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.library_serves_riscv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.library_hashes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.library_run_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.library_hash_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.lib_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.libSampler_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.LibRow.rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.LibStep.state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.LibStep.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.LibNorm.rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.LibNormG.rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.LibNormIn.rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.LibSampler.rules' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.LibRuns.rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.unitRow_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.published_model_runs_riscv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.published_model_ends_riscv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.published_model_serves_riscv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.published_run_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.HoldsRun.bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.HoldsRun.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.published_model_hashes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.official_hashes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.hash_run_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.model_runs_riscv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.model_ends_riscv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.model_serves_riscv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.riscv_run_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.call_runs_riscv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.call_ends_riscv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.call_serves_riscv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.call_run_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.model_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.Remembers.kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.ten_instructions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'same_word' depends on axioms: [propext, Quot.sound]
+'Link.decode_official' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Link.official_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Link.official_run_ticks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Link.official_from_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+2027-01-01T09:25:40Z ALL OK
+
+end: return code 0, 5088 s in all, 8 jobs
+all processes together at most 86.5 GB (shared pages counted once; 1786 s after the start); least free memory of the machine 264.6 GB
+largest processes (peak resident memory):
+    64.0 GB  nanoda_bin log/nanoda.json
+    32.6 GB  lean src/Chip/Check/A15.lean
+    32.5 GB  lean src/Chip/Check/A13.lean
+    31.8 GB  lean src/Chip/Check/H13.lean
+    31.8 GB  lean src/Chip/Check/H15.lean
+    28.0 GB  lean src/Chip/Check/L16.lean
+    27.4 GB  lean src/Chip/Check/P4.lean
+    26.6 GB  leanchecker log/theorems.export
+    25.5 GB  lean src/Chip/Check/L10.lean
+    19.8 GB  lean src/Chip/Check/A17.lean
+    19.4 GB  lean src/Chip/Check/L4.lean
+    16.9 GB  lean src/Chip/Check/L18.lean
+
+=== 2. the packed archive in an empty home folder, nothing installed but git, curl and Python: elan, then bash check.sh 8
+    (that archive had the same sources in src and official and the same programs as this one; tools/Under.lean, which only lists definitions, and the texts README.md, READING_ORDER.md, definitions.txt, RECORD.txt and axioms.txt were finished
+    after the runs)
+
+2027-01-01T08:01:13Z home folder: 0 entries
+2027-01-01T08:01:31Z Lean (version 4.35.0-rc3, x86_64-unknown-linux-gnu, commit 470d5ce1400764999581fd26d5d72b00d990b0f4, Release)
+2027-01-01T08:01:31Z 0 the official model and the runtime library of the Sail compiler
+2027-01-01T08:01:32Z 0 Mathlib (compiled files, several GB)
+2027-01-01T08:03:05Z proof: 436 files, 82155 lines, sha256 over the sorted list be4e9ee660b99179c58f4bc9f00f8850cc91d4019b5992b600fa6101e9a4ad95
+2027-01-01T08:03:05Z official model: 128 files, sha256 over the sorted list 54cf2f0f02e46d783911cbdc002496238d773847a119ec2e5ab080783006dbcd; runtime library 65105b2ada8ba7eae9efa359753cbe08d04e7c669b56bd250dcf91616652e50f; mathlib c55e6e786f49471c72fbddbec5415808896aec1e
+2027-01-01T08:03:05Z 1 build, 8 jobs, from an empty folder
+2027-01-01T08:22:04Z built in 1139 s: Build completed successfully (9494 jobs).
+2027-01-01T08:22:05Z 2 two kernels, side by side, each from an empty environment: Chip.chat_serves_riscv Chip.chat_serves_only Chip.chat_run_exists Chip.chat_serves_faultless Chip.calculator_serves_riscv Chip.calculator_call_serves Chip.calculator_call_exists Chip.calculator_call_tokens Chip.sum_serves Chip.sum_total Chip.sum_no_fault Chip.sum_chat Chip.sum_once Chip.reply_two Chip.reply_right Chip.hi_chat Chip.library_runs_riscv Chip.library_ends_riscv Chip.library_serves_riscv Chip.library_hashes Chip.library_run_exists Chip.library_hash_exists Chip.lib_exists Chip.libSampler_exists Chip.LibRow.rule Chip.LibStep.state Chip.LibStep.read Chip.LibNorm.rule Chip.LibNormG.rule Chip.LibNormIn.rule Chip.LibSampler.rules Chip.LibRuns.rule Chip.unitRow_row Chip.published_model_runs_riscv Chip.published_model_ends_riscv Chip.published_model_serves_riscv Chip.published_run_exists Chip.HoldsRun.bits Chip.HoldsRun.count Chip.published_model_hashes Chip.official_hashes Chip.hash_run_exists Chip.model_runs_riscv Chip.model_ends_riscv Chip.model_serves_riscv Chip.riscv_run_exists Chip.call_runs_riscv Chip.call_ends_riscv Chip.call_serves_riscv Chip.call_run_exists Chip.model_sharp Chip.Remembers.kept Chip.ten_instructions same_word Link.decode_official Link.official_step Link.official_run_ticks Link.official_from_start 
+export: 44.32 s 8044488 kB
+2027-01-01T08:22:49Z export: 7989108 lines
+2027-01-01T08:41:23Z nanoda: rc 0; Checked 42892 declarations with no typechecker errors, 1 pretty printer errors: [     "Unable to print axioms", ] 1113.71 s 69459356 kB 
+2027-01-01T09:39:17Z Lean's own kernel: rc 0; Lean default kernel accepts the solution 4587.51 s 27899324 kB 
+2027-01-01T09:39:17Z 3 axioms
+'Chip.chat_serves_riscv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.chat_serves_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.chat_run_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.chat_serves_faultless' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.calculator_serves_riscv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.calculator_call_serves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.calculator_call_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.calculator_call_tokens' depends on axioms: [propext]
+'Chip.sum_serves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.sum_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.sum_no_fault' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.sum_chat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.sum_once' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.reply_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.reply_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.hi_chat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.library_runs_riscv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.library_ends_riscv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.library_serves_riscv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.library_hashes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.library_run_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.library_hash_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.lib_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.libSampler_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.LibRow.rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.LibStep.state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.LibStep.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.LibNorm.rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.LibNormG.rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.LibNormIn.rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.LibSampler.rules' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.LibRuns.rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.unitRow_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.published_model_runs_riscv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.published_model_ends_riscv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.published_model_serves_riscv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.published_run_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.HoldsRun.bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.HoldsRun.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.published_model_hashes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.official_hashes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.hash_run_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.model_runs_riscv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.model_ends_riscv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.model_serves_riscv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.riscv_run_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.call_runs_riscv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.call_ends_riscv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.call_serves_riscv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.call_run_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.model_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.Remembers.kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.ten_instructions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'same_word' depends on axioms: [propext, Quot.sound]
+'Link.decode_official' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Link.official_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Link.official_run_ticks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Link.official_from_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+2027-01-01T09:39:21Z ALL OK
+return code 0
+
+=== 3. the build alone, 8 files at the same time: python3 measure.py . 8 run.log SMALL=1
+
+2027-01-01T09:00:30Z Lean (version 4.35.0-rc3, x86_64-unknown-linux-gnu, commit 470d5ce1400764999581fd26d5d72b00d990b0f4, Release)
+2027-01-01T09:00:30Z proof: 436 files, 82155 lines, sha256 over the sorted list be4e9ee660b99179c58f4bc9f00f8850cc91d4019b5992b600fa6101e9a4ad95
+2027-01-01T09:00:30Z official model: 128 files, sha256 over the sorted list 54cf2f0f02e46d783911cbdc002496238d773847a119ec2e5ab080783006dbcd; runtime library 65105b2ada8ba7eae9efa359753cbe08d04e7c669b56bd250dcf91616652e50f; mathlib c55e6e786f49471c72fbddbec5415808896aec1e
+2027-01-01T09:00:30Z 1 build, 8 jobs, from an empty folder
+2027-01-01T09:16:00Z built in 930 s: Build completed successfully (9494 jobs).
+2027-01-01T09:16:00Z 2 left out (SMALL=1): the two kernels on the finished theorems
+2027-01-01T09:16:00Z 3 axioms
+'Chip.chat_serves_riscv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.chat_serves_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.chat_run_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.chat_serves_faultless' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.calculator_serves_riscv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.calculator_call_serves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.calculator_call_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.calculator_call_tokens' depends on axioms: [propext]
+'Chip.sum_serves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.sum_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.sum_no_fault' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.sum_chat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.sum_once' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.reply_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.reply_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.hi_chat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.library_runs_riscv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.library_ends_riscv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.library_serves_riscv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.library_hashes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.library_run_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.library_hash_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.lib_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.libSampler_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.LibRow.rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.LibStep.state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.LibStep.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.LibNorm.rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.LibNormG.rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.LibNormIn.rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.LibSampler.rules' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.LibRuns.rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.unitRow_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.published_model_runs_riscv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.published_model_ends_riscv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.published_model_serves_riscv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.published_run_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.HoldsRun.bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.HoldsRun.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.published_model_hashes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.official_hashes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.hash_run_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.model_runs_riscv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.model_ends_riscv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.model_serves_riscv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.riscv_run_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.call_runs_riscv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.call_ends_riscv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.call_serves_riscv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.call_run_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.model_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.Remembers.kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.ten_instructions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'same_word' depends on axioms: [propext, Quot.sound]
+'Link.decode_official' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Link.official_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Link.official_run_ticks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Link.official_from_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+2027-01-01T09:16:05Z ALL OK, without the second run of the kernels
+
+end: return code 0, 935 s in all, 8 jobs
+all processes together at most 87.6 GB (shared pages counted once; 202 s after the start); least free memory of the machine 368.4 GB
+largest processes (peak resident memory):
+    32.6 GB  lean src/Chip/Check/A15.lean
+    32.5 GB  lean src/Chip/Check/A13.lean
+    31.8 GB  lean src/Chip/Check/H13.lean
+    31.8 GB  lean src/Chip/Check/H15.lean
+    28.0 GB  lean src/Chip/Check/L16.lean
+    27.4 GB  lean src/Chip/Check/P4.lean
+    25.5 GB  lean src/Chip/Check/L10.lean
+    19.8 GB  lean src/Chip/Check/A17.lean
+    19.4 GB  lean src/Chip/Check/L4.lean
+    16.9 GB  lean src/Chip/Check/L18.lean
+    16.7 GB  lean src/Chip/Check/H17.lean
+    15.1 GB  lean src/Chip/Check/A7.lean
+
+=== 4. the build alone, 24 files at the same time: python3 measure.py . 24 run.log SMALL=1
+
+2027-01-01T08:50:45Z Lean (version 4.35.0-rc3, x86_64-unknown-linux-gnu, commit 470d5ce1400764999581fd26d5d72b00d990b0f4, Release)
+2027-01-01T08:50:45Z proof: 436 files, 82155 lines, sha256 over the sorted list be4e9ee660b99179c58f4bc9f00f8850cc91d4019b5992b600fa6101e9a4ad95
+2027-01-01T08:50:45Z official model: 128 files, sha256 over the sorted list 54cf2f0f02e46d783911cbdc002496238d773847a119ec2e5ab080783006dbcd; runtime library 65105b2ada8ba7eae9efa359753cbe08d04e7c669b56bd250dcf91616652e50f; mathlib c55e6e786f49471c72fbddbec5415808896aec1e
+2027-01-01T08:50:45Z 1 build, 24 jobs, from an empty folder
+2027-01-01T09:00:11Z built in 566 s: Build completed successfully (9494 jobs).
+2027-01-01T09:00:11Z 2 left out (SMALL=1): the two kernels on the finished theorems
+2027-01-01T09:00:11Z 3 axioms
+'Chip.chat_serves_riscv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.chat_serves_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.chat_run_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.chat_serves_faultless' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.calculator_serves_riscv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.calculator_call_serves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.calculator_call_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.calculator_call_tokens' depends on axioms: [propext]
+'Chip.sum_serves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.sum_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.sum_no_fault' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.sum_chat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.sum_once' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.reply_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.reply_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.hi_chat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.library_runs_riscv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.library_ends_riscv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.library_serves_riscv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.library_hashes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.library_run_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.library_hash_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.lib_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.libSampler_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.LibRow.rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.LibStep.state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.LibStep.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.LibNorm.rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.LibNormG.rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.LibNormIn.rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.LibSampler.rules' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.LibRuns.rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.unitRow_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.published_model_runs_riscv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.published_model_ends_riscv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.published_model_serves_riscv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.published_run_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.HoldsRun.bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.HoldsRun.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.published_model_hashes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.official_hashes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.hash_run_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.model_runs_riscv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.model_ends_riscv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.model_serves_riscv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.riscv_run_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.call_runs_riscv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.call_ends_riscv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.call_serves_riscv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.call_run_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.model_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.Remembers.kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.ten_instructions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'same_word' depends on axioms: [propext, Quot.sound]
+'Link.decode_official' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Link.official_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Link.official_run_ticks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Link.official_from_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+2027-01-01T09:00:16Z ALL OK, without the second run of the kernels
+
+end: return code 0, 571 s in all, 24 jobs
+all processes together at most 141.6 GB (shared pages counted once; 190 s after the start); least free memory of the machine 304.9 GB
+largest processes (peak resident memory):
+    32.6 GB  lean src/Chip/Check/A15.lean
+    32.5 GB  lean src/Chip/Check/A13.lean
+    31.8 GB  lean src/Chip/Check/H13.lean
+    31.8 GB  lean src/Chip/Check/H15.lean
+    28.0 GB  lean src/Chip/Check/L16.lean
+    27.4 GB  lean src/Chip/Check/P4.lean
+    25.5 GB  lean src/Chip/Check/L10.lean
+    19.8 GB  lean src/Chip/Check/A17.lean
+    19.4 GB  lean src/Chip/Check/L4.lean
+    16.9 GB  lean src/Chip/Check/L18.lean
+    16.7 GB  lean src/Chip/Check/H17.lean
+    15.1 GB  lean src/Chip/Check/A7.lean
+
+=== 5. the build alone, one file at a time: python3 measure.py . 1 run.log SMALL=1
+
+2027-01-01T08:01:44Z Lean (version 4.35.0-rc3, x86_64-unknown-linux-gnu, commit 470d5ce1400764999581fd26d5d72b00d990b0f4, Release)
+2027-01-01T08:01:44Z proof: 436 files, 82155 lines, sha256 over the sorted list be4e9ee660b99179c58f4bc9f00f8850cc91d4019b5992b600fa6101e9a4ad95
+2027-01-01T08:01:44Z official model: 128 files, sha256 over the sorted list 54cf2f0f02e46d783911cbdc002496238d773847a119ec2e5ab080783006dbcd; runtime library 65105b2ada8ba7eae9efa359753cbe08d04e7c669b56bd250dcf91616652e50f; mathlib c55e6e786f49471c72fbddbec5415808896aec1e
+2027-01-01T08:01:44Z 1 build, 1 jobs, from an empty folder
+2027-01-01T09:36:57Z built in 5713 s: Build completed successfully (9494 jobs).
+2027-01-01T09:36:58Z 2 left out (SMALL=1): the two kernels on the finished theorems
+2027-01-01T09:36:58Z 3 axioms
+'Chip.chat_serves_riscv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.chat_serves_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.chat_run_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.chat_serves_faultless' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.calculator_serves_riscv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.calculator_call_serves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.calculator_call_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.calculator_call_tokens' depends on axioms: [propext]
+'Chip.sum_serves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.sum_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.sum_no_fault' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.sum_chat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.sum_once' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.reply_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.reply_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.hi_chat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.library_runs_riscv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.library_ends_riscv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.library_serves_riscv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.library_hashes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.library_run_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.library_hash_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.lib_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.libSampler_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.LibRow.rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.LibStep.state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.LibStep.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.LibNorm.rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.LibNormG.rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.LibNormIn.rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.LibSampler.rules' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.LibRuns.rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.unitRow_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.published_model_runs_riscv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.published_model_ends_riscv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.published_model_serves_riscv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.published_run_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.HoldsRun.bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.HoldsRun.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.published_model_hashes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.official_hashes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.hash_run_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.model_runs_riscv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.model_ends_riscv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.model_serves_riscv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.riscv_run_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.call_runs_riscv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.call_ends_riscv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.call_serves_riscv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.call_run_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.model_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.Remembers.kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chip.ten_instructions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'same_word' depends on axioms: [propext, Quot.sound]
+'Link.decode_official' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Link.official_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Link.official_run_ticks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Link.official_from_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+2027-01-01T09:37:03Z ALL OK, without the second run of the kernels
+
+end: return code 0, 5719 s in all, 1 jobs
+all processes together at most 31.7 GB (shared pages counted once; 2941 s after the start); least free memory of the machine 263.5 GB
+largest processes (peak resident memory):
+    32.6 GB  lean src/Chip/Check/A15.lean
+    32.5 GB  lean src/Chip/Check/A13.lean
+    31.8 GB  lean src/Chip/Check/H13.lean
+    31.8 GB  lean src/Chip/Check/H15.lean
+    28.0 GB  lean src/Chip/Check/L16.lean
+    27.4 GB  lean src/Chip/Check/P4.lean
+    25.5 GB  lean src/Chip/Check/L10.lean
+    19.8 GB  lean src/Chip/Check/A17.lean
+    19.4 GB  lean src/Chip/Check/L4.lean
+    16.9 GB  lean src/Chip/Check/L18.lean
+    16.7 GB  lean src/Chip/Check/H17.lean
+    15.1 GB  lean src/Chip/Check/A7.lean

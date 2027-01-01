@@ -1,0 +1,23 @@
+
+/-! ### Repair for Lean 4.34 and later (added; the generated files stay as the compiler wrote them)
+
+1. Since Lean 4.34 `assert` is a keyword inside `do` blocks.  The translation calls the library function `assert cond msg`;
+   the first rule gives this meaning back.
+2. The new elaborator for `do` blocks handles a discarded `(pure value)` by elaborating the rest of the block twice, so long blocks
+   take exponential time.  The second rule writes `id (pure value)` instead, which is the same action by definition.
+   (Both rules after the runtime library of github.com/axiom-crypto/sail-riscv-lean, commit 82afed87.)
+3. The walk through page tables is translated as `partial` functions (option `--lean-partial-function` of the compiler), because Lean
+   does not accept the measure that the source gives for the mutual recursion of the two-stage translation.  Lean asks for the type of
+   such a function to be inhabited; the instance says that it is.  -/
+
+macro_rules
+  | `(doElem| assert $cond:term $msg:term) => `(doElem| $(Lean.mkIdent `assert):ident $cond $msg)
+
+namespace Sail
+scoped macro_rules
+  | `(doElem| ($action:ident $value:term)) => do
+    unless action.getId == `pure do Lean.Macro.throwUnsupported
+    `(doElem| (id ($action $value)))
+
+instance {ue : Type} : Inhabited (Sail.Error ue) := ⟨.Unreachable⟩
+end Sail

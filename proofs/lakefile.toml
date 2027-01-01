@@ -1,0 +1,20 @@
+name = "proven_computer"
+defaultTargets = ["Proof"]
+leanOptions.maxHeartbeats = 400000
+
+# all files of the proof
+[[lean_lib]]
+name = "Proof"
+srcDir = "src"
+roots = ["Adder", "Calc", "Chip", "Sha", "Link", "Step32", "RomWord", "ChatAnswers", "ChatCalc", "ChatCalcCall", "ChatClean", "ChatExist", "ChatHello", "ChatOnce", "ChatOnly", "ChatRiscv", "ChatServes", "ChatSum", "ChatTotal", "LibRiscv", "NotEmpty", "Official", "Riscv", "RiscvFloat", "ShaModel", "SameWord"]
+globs = ["Adder.+", "Calc.+", "Chip.+", "Sha.+", "Link.+", "Step32", "RomWord", "ChatAnswers", "ChatCalc", "ChatCalcCall", "ChatClean", "ChatExist", "ChatHello", "ChatOnce", "ChatOnly", "ChatRiscv", "ChatServes", "ChatSum", "ChatTotal", "LibRiscv", "NotEmpty", "Official", "Riscv", "RiscvFloat", "ShaModel", "SameWord"]
+
+# the official RISC-V model as the Sail compiler wrote it, and its runtime library (put there by official/setup.sh)
+[[require]]
+name = "Lean_RV32D_executable"
+path = "official/gen"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "c55e6e786f49471c72fbddbec5415808896aec1e"
